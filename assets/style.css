@@ -255,3 +255,28 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84em; bac
   .fig.scroll { overflow-x: auto; }
   .fig.scroll .arch-svg { min-width: 760px; }
 }
+
+/* 세로 타임라인 */
+.timeline { background: var(--sheet); border: 1px solid var(--rule); padding: 8px 28px; }
+.tl-year { display: grid; grid-template-columns: 96px 1fr; gap: 8px; border-top: 1px solid var(--rule); padding: 20px 0 8px; }
+.tl-year:first-child { border-top: 0; }
+.tl-year h3 { font-size: 25px; font-weight: 600; color: var(--navy); line-height: 1.2; }
+.tl-list { list-style: none; border-left: 2px solid var(--rule); margin-left: 6px; }
+.tl-item { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 0 0 18px 26px; }
+.tl-item::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--kc, var(--navy)); }
+.tl-item .when { font-size: 14px; color: var(--ink-faint); padding-top: 1px; }
+.tl-item .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 3px; margin-right: 8px; color: var(--kc); background: var(--kt); vertical-align: 1px; }
+.tl-item b { font-weight: 600; }
+.tl-item p { font-size: 14px; color: var(--ink-sub); margin-top: 2px; }
+.k-edu { --kc: #1E4A86; --kt: #E6EEF8; }
+.k-work { --kc: #2E6A4F; --kt: #E5F1EB; }
+.k-proj { --kc: #15233F; --kt: #E9ECF1; }
+.k-cert { --kc: #94600A; --kt: #FBF0DC; }
+.k-contest { --kc: #6B4FA0; --kt: #EFEAF7; }
+.k-act { --kc: #56627A; --kt: #EEF0F3; }
+.k-proj::before, .k-work::before { background: var(--kc); }
+@media (max-width: 860px) {
+  .timeline { padding: 4px 16px; }
+  .tl-year { grid-template-columns: 1fr; }
+  .tl-item { grid-template-columns: 1fr; gap: 2px; padding-left: 20px; }
+}
