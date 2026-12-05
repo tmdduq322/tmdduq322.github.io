@@ -8,7 +8,7 @@
 <meta property="og:title" content="이승엽 | 백엔드 개발자">
 <meta property="og:description" content="데이터의 흐름을 먼저 읽는 백엔드 개발자">
 <meta property="og:image" content="assets/profile.jpg">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 
@@ -64,7 +64,7 @@
 <!-- 프로젝트 -->
 <section class="sec" id="projects">
   <div class="wrap">
-    <div class="sec-title"><h2>주요 프로젝트</h2><p>파란 단계가 제가 맡은 부분입니다</p></div>
+    <div class="sec-title"><h2>주요 프로젝트</h2><p class="pipe-legend"><i></i>담당 기능</p></div>
 
     <article class="panel">
       <div class="panel-head">
@@ -146,9 +146,8 @@
     <table class="ledger boxed stack">
       <thead><tr><th>프로젝트</th><th>내용</th><th>기술</th><th class="num">기간</th></tr></thead>
       <tbody>
-        <tr><th><a href="projects/moaplan.html">모아플랜</a></th><td class="muted">목표 금액에 맞춰 예·적금 가입 계획을 세우는 LLM Agent. LLM 장애 시 규칙 기반으로 대체</td><td class="muted">FastAPI, LangGraph</td><td class="num muted">2026.11</td></tr>
-        <tr><th>경제지표 RAG</th><td class="muted">ECOS 지표 해설 문서를 근거·출처와 함께 답하는 챗봇</td><td class="muted">Chroma, ECOS API</td><td class="num muted">2026.11</td></tr>
-        <tr><th><a href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener">빨래건조대 IoT</a></th><td class="muted">센서 데이터로 건조 상태를 판단해 앱으로 알림</td><td class="muted">ESP32, Flutter</td><td class="num muted">대학</td></tr><!-- TODO: 기간 -->
+        <tr><th><a href="projects/moaplan.html">모아플랜</a></th><td class="muted">목표 금액에 맞춰 금감원 공시 상품으로 예·적금 가입 계획을 세우는 LLM Agent. 금리·세금 같은 용어 질문은 RAG로 근거와 출처를 붙여 답하고, LLM 장애 시 규칙 기반으로 대체</td><td class="muted">FastAPI, LangGraph, Chroma</td><td class="num muted">2026.11</td></tr>
+                <tr><th><a href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener">빨래건조대 IoT</a></th><td class="muted">센서 데이터로 건조 상태를 판단해 앱으로 알림</td><td class="muted">ESP32, Flutter</td><td class="num muted">2025.09 ~ 2025.11</td></tr>
         <tr><th>우리은행 공모전</th><td class="muted">고령 고객 요청을 AI가 주문서로 만들고 행원이 확인하는 서비스 기획</td><td class="muted">기획</td><td class="num muted">2026.10</td></tr>
         <tr><th>현대차 공모전</th><td class="muted">고령 운전자 앱에서 반응 체크·피로 점수로 컨디션 판단 파트 담당</td><td class="muted">팀</td><td class="num muted">2026.10</td></tr>
       </tbody>
@@ -159,7 +158,7 @@
 <!-- 기술 -->
 <section class="sec white" id="skills">
   <div class="wrap">
-    <div class="sec-title"><h2>기술</h2><p>프로젝트에서 써 본 것만 적었습니다</p></div>
+    <div class="sec-title"><h2>기술</h2></div>
     <table class="ledger boxed stack">
       <thead><tr><th>분야</th><th>기술</th><th>수준</th><th>써 본 곳</th></tr></thead>
       <tbody>
@@ -168,10 +167,10 @@
         <tr><th>Backend</th><td>Spring Scheduler, Spring Batch</td><td><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></td><td class="muted">Risk Radar</td></tr>
         <tr><th>Database</th><td>MySQL</td><td><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></td><td class="muted">뉴스 파이프라인 (RDS)</td></tr>
         <tr><th>Database</th><td>Oracle SQL, SQLite</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">SSAFY, 모아플랜</td></tr>
-        <tr><th>Data</th><td>Airflow, Pandas</td><td><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></td><td class="muted">뉴스 파이프라인</td></tr>
+        <tr><th>Data</th><td>Airflow, Pandas</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 파이프라인</td></tr>
         <tr><th>Data</th><td>Selenium, scikit-learn, KoNLPy</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 파이프라인</td></tr>
         <tr><th>Infra</th><td>Docker, AWS S3·RDS, Git</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 파이프라인</td></tr>
-        <tr><th>AI</th><td>Python, FastAPI, LangGraph, Chroma</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">모아플랜, 경제지표 RAG</td></tr>
+        <tr><th>AI</th><td>Python, FastAPI, LangGraph, Chroma</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">모아플랜</td></tr>
         <tr><th>Frontend</th><td>HTML, CSS, JavaScript, Vue.js</td><td><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></td><td class="muted">SSAFY</td></tr>
       </tbody>
     </table>
@@ -182,13 +181,13 @@
 <section class="sec" id="career">
   <div class="wrap">
     <div class="sec-title"><h2>경력·교육</h2></div>
-    <div class="chart" role="img" aria-label="연도별 경력과 교육 기간: 동의대 2020.03~2026.02, 굿모니터링 인턴 2025.03~2025.08, SSAFY 2026.07~현재, 정보처리기사 2025.12, SQLD 2026.12">
-      <div class="chart-row"><span>동의대학교</span><div class="track"><div class="bar light" style="left:2.38%;width:85.71%">컴퓨터공학과 2020.03 – 2026.02</div></div></div>
-      <div class="chart-row"><span>굿모니터링</span><div class="track"><div class="bar" style="left:73.81%;width:7.14%" title="2025.03 – 2025.08"></div></div></div>
-      <div class="chart-row"><span>SSAFY 16기</span><div class="track"><div class="bar open" style="left:92.86%;width:7.14%" title="2026.07 – 현재"></div></div></div>
-      <div class="chart-row"><span>정보처리기사</span><div class="track"><i class="mark" style="left:85.1%"></i></div></div>
-      <div class="chart-row"><span>SQLD</span><div class="track"><i class="mark" style="left:98.2%"></i></div></div>
-      <div class="axis"><span></span><ol><li>2020</li><li>2021</li><li>2022</li><li>2023</li><li>2024</li><li>2025</li><li>2026</li></ol></div>
+    <div class="chart" role="img" aria-label="최근 2년 경력과 교육: 동의대 2026.02 졸업, 굿모니터링 인턴 2025.03~2025.08, SSAFY 2026.07~현재, 정보처리기사 2025.12, SQLD 2026.12">
+      <div class="chart-row"><span>동의대학교</span><div class="track"><div class="bar light from-past" style="left:0;width:58.33%">2020.03 ~ 2026.02 졸업</div></div></div>
+      <div class="chart-row"><span>굿모니터링</span><div class="track"><div class="bar" style="left:8.33%;width:25%">인턴 2025.03 ~ 08</div></div></div>
+      <div class="chart-row"><span>SSAFY 16기</span><div class="track"><div class="bar open" style="left:75%;width:25%">2026.07 ~</div></div></div>
+      <div class="chart-row"><span>정보처리기사</span><div class="track"><i class="mark" style="left:47.9%"></i></div></div>
+      <div class="chart-row"><span>SQLD</span><div class="track"><i class="mark" style="left:97.9%"></i></div></div>
+      <div class="axis"><span></span><ol><li>2025.01</li><li>2025.07</li><li>2026.01</li><li>2026.07</li></ol></div>
     </div>
     <table class="ledger boxed stack" style="margin-top:16px">
       <tbody>
