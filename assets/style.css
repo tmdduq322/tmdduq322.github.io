@@ -284,3 +284,81 @@ b, strong { font-weight: 700; }
 .skill.dim .name { font-weight: 500; }
 .skill.dim .lv i { background: var(--rule); }
 .skill.dim .lv.l3 i, .skill.dim .lv.l2 i:nth-child(-n+2), .skill.dim .lv.l1 i:first-child { background: var(--faint); }
+
+/* ===================================================
+   박스로 나누기: 서로 다른 내용은 흰 상자로 분리한다
+   =================================================== */
+:root { --box: #FFFFFF; --box-alt: #F6F8F5; --box-line: #B9C2BB; --box-head: #E4EAE5; }
+
+/* 정보 칸(기간·구분 등) */
+.facts-row, .strip { border: 1px solid var(--box-line); border-top: 1px solid var(--box-line); background: var(--box); gap: 0; }
+.facts-row div, .strip div { padding: 12px 16px; border-bottom: 0; border-right: 1px solid var(--box-line); }
+.facts-row div:nth-child(3n), .strip div:last-child { border-right: 0; }
+.facts-row div:nth-child(n+4) { border-top: 1px solid var(--box-line); }
+
+/* 일하는 방식 */
+.ways > div { background: var(--box); border: 1px solid var(--box-line); padding: 20px 22px; }
+
+/* 주요 프로젝트: 프로젝트마다 큰 상자 */
+.job { background: var(--box); border: 1px solid var(--box-line); padding: 28px 28px 24px; }
+.job:first-of-type { border-top: 1px solid var(--box-line); padding-top: 28px; }
+.job + .job { margin-top: 24px; }
+.job dl { gap: 0; border: 1px solid var(--box-line); }
+.job dl > div { padding: 8px 12px; border-top: 1px solid var(--box-line); background: var(--box-alt); }
+.job dl > div:first-child { border-top: 0; }
+
+/* 문제 해결 목록 */
+.fix { gap: 0; border: 1px solid var(--box-line); }
+.fix li { padding: 11px 16px; border-top: 1px solid var(--box-line); background: var(--box); }
+.fix li:first-child { border-top: 0; }
+.fix li:nth-child(even) { background: var(--box-alt); }
+
+/* 그 밖의 프로젝트 */
+.others { gap: 16px; }
+.others > div { background: var(--box); border: 1px solid var(--box-line); padding: 18px 20px; }
+
+/* 기술 */
+.skills { border: 1px solid var(--box-line); background: var(--box); }
+.skill { padding: 11px 16px; border-top: 1px solid var(--box-line); }
+.skill:first-child { border-top: 0; }
+.skill:last-child { border-bottom: 0; }
+.skill:nth-child(even) { background: var(--box-alt); }
+.skill-sep { margin: 0; padding: 10px 16px; background: var(--box-head); border-top: 1px solid var(--box-line); }
+
+/* 걸어온 길: 연도마다 상자 */
+.year { background: var(--box); border: 1px solid var(--box-line); padding: 20px 24px; }
+.year + .year { margin-top: 12px; }
+
+/* 상세 페이지 표 */
+.ledger { background: var(--box); border: 1px solid var(--box-line); }
+.ledger th, .ledger td { padding: 12px 16px; border-bottom: 1px solid var(--box-line); }
+.ledger thead th { background: var(--box-head); color: var(--ink); border-bottom: 1px solid var(--box-line); padding-top: 10px; padding-bottom: 10px; }
+.ledger tbody tr:nth-child(even) th, .ledger tbody tr:nth-child(even) td { background: var(--box-alt); }
+.ledger tbody tr:last-child th, .ledger tbody tr:last-child td { border-bottom: 0; }
+.ledger .num { padding-right: 16px; }
+
+/* 큰 숫자 */
+.ex { gap: 12px; }
+.ex > div { background: var(--box); border: 1px solid var(--box-line); padding: 16px 20px; }
+
+/* 단계 흐름은 흰 상자 안에 */
+.pipe { background: var(--box); border: 1px solid var(--box-line); padding: 20px 20px 16px; }
+.job .pipe { background: var(--box-alt); }
+
+/* 저장소 주소 */
+.repo { background: var(--box); border: 1px solid var(--box-line); padding: 16px 20px; }
+
+@media (max-width: 860px) {
+  .facts-row div, .strip div { border-right: 0; border-top: 1px solid var(--box-line); }
+  .facts-row div:first-child, .strip div:first-child { border-top: 0; }
+  .facts-row, .strip { grid-template-columns: 1fr; }
+  .job { padding: 20px 16px; }
+  .job dl { grid-template-columns: 1fr 1fr; }
+  .job dl > div:nth-child(2) { border-top: 0; }
+  .job dl > div:nth-child(even) { border-left: 1px solid var(--box-line); }
+  .others { gap: 12px; }
+  .ledger.stack tr { padding: 10px 16px; border-bottom: 1px solid var(--box-line); }
+  .ledger.stack tr:nth-child(even) { background: var(--box-alt); }
+  .ledger.stack th, .ledger.stack td { padding: 2px 0; background: transparent !important; }
+  .pipe li { padding-right: 0; }
+}
