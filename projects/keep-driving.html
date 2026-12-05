@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>계속운전 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css?v=21">
+<link rel="stylesheet" href="../assets/style.css?v=22">
 </head>
 <body>
 
@@ -72,22 +72,22 @@
         <title id="kdTitle">컨디션 판단 구조</title>
         <desc id="kdDesc">브레이크 신호로 출발 전 반응을 재고, 조향각과 속도·기어 신호로 60초 창마다 조향 특징을 뽑아 개인 기준선과 비교한 뒤, 상황 요소와 합쳐 피로 점수를 내고 단계에 따라 공조·음성·휴게소 개입으로 넘깁니다.</desc>
         <defs>
-          <marker id="kah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17201C"/></marker>
+          <marker id="kah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111814"/></marker>
         </defs>
         <style>
-          .t { font-family: "Pretendard", "Malgun Gothic", sans-serif; fill: #17201C; }
+          .t { font-family: "Pretendard", "Malgun Gothic", sans-serif; fill: #111814; }
           .h { font-size: 15px; font-weight: 600; }
-          .s { font-size: 12.5px; fill: #5E6A64; }
-          .zone { font-size: 13px; font-weight: 600; fill: #5E6A64; }
-          .zmine { font-size: 13px; font-weight: 600; fill: #0B7A75; }
-          .box { fill: #FFFFFF; stroke: #C3CBC4; stroke-width: 1.2; }
-          .line { stroke: #17201C; stroke-width: 1.6; fill: none; }
+          .s { font-size: 12.5px; fill: #3D4843; }
+          .zone { font-size: 13px; font-weight: 600; fill: #3D4843; }
+          .zmine { font-size: 13px; font-weight: 600; fill: #06625D; }
+          .box { fill: #FFFFFF; stroke: #A9B3AB; stroke-width: 1.2; }
+          .line { stroke: #111814; stroke-width: 1.6; fill: none; }
           .w { fill: #FFFFFF; }
-          .ws { fill: #CDE7E4; font-size: 12.5px; }
+          .ws { fill: #DCEFEC; font-size: 12.5px; }
         </style>
 
         <!-- 차량 신호 -->
-        <rect x="16" y="16" width="208" height="388" rx="10" fill="#EFF1EC" stroke="#C3CBC4" stroke-dasharray="6 5"/>
+        <rect x="16" y="16" width="208" height="388" rx="10" fill="#EFF1EC" stroke="#A9B3AB" stroke-dasharray="6 5"/>
         <text class="t zone" x="32" y="42">차량 신호</text>
         <rect class="box" x="32" y="70" width="176" height="58" rx="6"/>
         <text class="t h" x="48" y="95">브레이크</text>
@@ -100,7 +100,7 @@
         <text class="t s" x="48" y="259">AAOS Car API</text>
 
         <!-- 컨디션 판단 (담당) -->
-        <rect x="246" y="16" width="474" height="388" rx="10" fill="#D6E9E6" stroke="#0B7A75" stroke-width="1.6"/>
+        <rect x="246" y="16" width="474" height="388" rx="10" fill="#D6E9E6" stroke="#06625D" stroke-width="1.6"/>
         <text class="t zmine" x="262" y="42">컨디션 판단 · 담당</text>
 
         <rect class="box" x="262" y="70" width="210" height="58" rx="6"/>
@@ -129,7 +129,7 @@
         <path class="line" d="M398 203 H404" marker-end="url(#kah)"/>
         <path class="line" d="M544 203 H550" marker-end="url(#kah)"/>
 
-        <rect x="262" y="296" width="428" height="86" rx="6" fill="#0B7A75"/>
+        <rect x="262" y="296" width="428" height="86" rx="6" fill="#06625D"/>
         <text class="t h w" x="280" y="324">피로 점수 0~1</text>
         <text class="t ws" x="280" y="346">조향 0.75 + 상황 0.35 → 지수이동평균</text>
         <text class="t ws" x="280" y="366">경미 0.30 · 주의 0.50 · 위험 0.70, 내려갈 땐 0.08 여유</text>
@@ -137,7 +137,7 @@
         <path class="line" d="M690 99 H704 V320 H694" marker-end="url(#kah)"/>
 
         <!-- 개입 (팀원) -->
-        <rect x="732" y="16" width="252" height="388" rx="10" fill="#EFF1EC" stroke="#C3CBC4" stroke-dasharray="6 5"/>
+        <rect x="732" y="16" width="252" height="388" rx="10" fill="#EFF1EC" stroke="#A9B3AB" stroke-dasharray="6 5"/>
         <text class="t zone" x="748" y="42">개입·기록 (팀원)</text>
         <rect class="box" x="760" y="70" width="210" height="58" rx="6"/>
         <text class="t h" x="776" y="95">1단계 공조</text>

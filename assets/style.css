@@ -9,12 +9,12 @@
 
 :root {
   --bg: #EFF1EC;
-  --ink: #17201C;
-  --sub: #5E6A64;
-  --faint: #8E9993;
-  --rule: #CDD3CC;
-  --flow: #0B7A75;
-  --flow-soft: #D6E9E6;
+  --ink: #111814;
+  --sub: #3D4843;
+  --faint: #5F6B65;
+  --rule: #B3BCB5;
+  --flow: #06625D;
+  --flow-soft: #D3E6E3;
   --surface: #F7F8F5;
   --max: 1040px;
   --gut: 96px;      /* 본문 왼쪽 여백 */
@@ -25,12 +25,13 @@
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
+  font-weight: 450;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-size: 17px; line-height: 1.7; color: var(--ink); background: var(--bg);
   word-break: keep-all; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
 }
 a { color: var(--flow); text-decoration: underline; text-decoration-color: var(--flow); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-a:hover { color: #075955; text-decoration-thickness: 2px; }
+a:hover { color: #034440; text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--flow); outline-offset: 3px; }
 code { overflow-wrap: anywhere; font-family: Consolas, "D2Coding", monospace; font-size: 0.86em; background: var(--flow-soft); padding: 1px 5px; border-radius: 3px; }
 b, strong { font-weight: 700; }
@@ -53,7 +54,7 @@ b, strong { font-weight: 700; }
 .topbar .wrap, .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .topbar .name, .top .name { font-weight: 800; font-size: 16px; text-decoration: none; color: var(--ink); }
 .topbar ul, .top ul { display: flex; gap: 24px; list-style: none; }
-.topbar ul a, .top ul a { font-size: 15px; color: var(--sub); text-decoration: none; }
+.topbar ul a, .top ul a { font-size: 15px; font-weight: 500; color: var(--sub); text-decoration: none; }
 .topbar ul a:hover, .topbar ul a.active, .top ul a:hover, .top ul a.active { color: var(--ink); }
 .topbar .name:hover, .top .name:hover { color: var(--ink); }
 
@@ -64,7 +65,7 @@ b, strong { font-weight: 700; }
 .who { font-size: 16px; color: var(--sub); }
 .who b { color: var(--ink); font-size: 18px; font-weight: 800; margin-right: 10px; }
 .hero h1 { font-size: 50px; font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; margin-top: 14px; }
-.hero h1 span { display: block; font-weight: 300; color: var(--sub); }
+.hero h1 span { display: block; font-weight: 500; color: var(--sub); }
 .hero figure img { width: 168px; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
 .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid var(--ink); }
 .facts-row div { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
@@ -176,8 +177,8 @@ b, strong { font-weight: 700; }
 /* 단계 흐름 */
 .pipe { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 8px 0 4px; }
 .pipe li { position: relative; padding: 26px 12px 0 0; }
-.pipe li::before { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--faint); z-index: 1; }
-.pipe li::after { content: ""; position: absolute; top: 6px; left: 12px; right: 0; height: 2px; background: var(--rule); }
+.pipe li::before { content: ""; position: absolute; top: 0; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--sub); z-index: 1; }
+.pipe li::after { content: ""; position: absolute; top: 6px; left: 12px; right: 0; height: 2px; background: var(--faint); }
 .pipe li:last-child::after { display: none; }
 .pipe li.mine::before { background: var(--flow); border-color: var(--flow); }
 .pipe b { display: block; font-size: 16px; font-weight: 700; }

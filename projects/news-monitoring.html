@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>뉴스 모니터링 자동화 파이프라인 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css?v=21">
+<link rel="stylesheet" href="../assets/style.css?v=22">
 </head>
 <body>
 
@@ -57,25 +57,25 @@
         <title id="archTitle">뉴스 모니터링 파이프라인 아키텍처</title>
         <desc id="archDesc">EventBridge가 매일 00시 10분에 EC2를 시작하면, EC2 안 Docker Compose의 Airflow가 커뮤니티 24곳을 수집하고, 네이버 뉴스 API로 원문을 찾고, 원본은 S3에 결과는 MySQL에 저장한 뒤, Gemini로 요약하고 Notion에 보고합니다. 작업이 끝나면 boto3로 EC2를 종료합니다.</desc>
         <defs>
-          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17201C"/></marker>
-          <marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B7A75"/></marker>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111814"/></marker>
+          <marker id="ahn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#06625D"/></marker>
         </defs>
         <style>
-          .t { font-family: "Pretendard", "Malgun Gothic", sans-serif; fill: #17201C; }
+          .t { font-family: "Pretendard", "Malgun Gothic", sans-serif; fill: #111814; }
           .h { font-size: 15px; font-weight: 600; }
-          .s { font-size: 12.5px; fill: #5E6A64; }
-          .lab { font-size: 12px; font-weight: 600; fill: #0B7A75; }
-          .zone { font-size: 13px; font-weight: 600; fill: #5E6A64; }
-          .box { fill: #FFFFFF; stroke: #C3CBC4; stroke-width: 1.2; }
-          .ext { fill: #F7F8F5; stroke: #C3CBC4; stroke-width: 1.2; }
-          .line { stroke: #17201C; stroke-width: 1.6; fill: none; }
-          .nline { stroke: #0B7A75; stroke-width: 1.6; fill: none; }
-          .num { fill: #0B7A75; }
+          .s { font-size: 12.5px; fill: #3D4843; }
+          .lab { font-size: 12px; font-weight: 600; fill: #06625D; }
+          .zone { font-size: 13px; font-weight: 600; fill: #3D4843; }
+          .box { fill: #FFFFFF; stroke: #A9B3AB; stroke-width: 1.2; }
+          .ext { fill: #F7F8F5; stroke: #A9B3AB; stroke-width: 1.2; }
+          .line { stroke: #111814; stroke-width: 1.6; fill: none; }
+          .nline { stroke: #06625D; stroke-width: 1.6; fill: none; }
+          .num { fill: #06625D; }
           .numt { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
         </style>
       
         <!-- AWS 영역 -->
-        <rect x="16" y="16" width="704" height="508" rx="10" fill="#EFF1EC" stroke="#C3CBC4" stroke-dasharray="6 5"/>
+        <rect x="16" y="16" width="704" height="508" rx="10" fill="#EFF1EC" stroke="#A9B3AB" stroke-dasharray="6 5"/>
         <text class="t zone" x="34" y="42">AWS 서울 리전</text>
       
         <!-- EventBridge -->
@@ -89,20 +89,20 @@
         <text class="t s" x="58" y="351">작업이 끝나면 EC2 종료</text>
       
         <!-- EC2 -->
-        <rect x="268" y="60" width="424" height="364" rx="8" fill="#FFFFFF" stroke="#17201C" stroke-width="2"/>
+        <rect x="268" y="60" width="424" height="364" rx="8" fill="#FFFFFF" stroke="#111814" stroke-width="2"/>
         <text class="t h" x="286" y="88">EC2 t3.xlarge</text>
         <rect x="520" y="72" width="156" height="24" rx="12" fill="#D6E9E6"/>
         <text class="t lab" x="534" y="89">IAM 역할 · S3 접근</text>
       
         <!-- Docker Compose -->
-        <rect x="286" y="108" width="388" height="296" rx="6" fill="#F7F8F5" stroke="#7FB5B1" stroke-dasharray="5 4"/>
+        <rect x="286" y="108" width="388" height="296" rx="6" fill="#F7F8F5" stroke="#5E9E99" stroke-dasharray="5 4"/>
         <text class="t zone" x="302" y="130">Docker Compose</text>
       
         <!-- Airflow -->
-        <rect x="304" y="144" width="352" height="96" rx="6" fill="#0B7A75"/>
+        <rect x="304" y="144" width="352" height="96" rx="6" fill="#06625D"/>
         <text class="t h" x="324" y="176" style="fill:#fff">Apache Airflow</text>
-        <text class="t s" x="324" y="198" style="fill:#CDE7E4">Scheduler가 DAG를 순서대로 실행</text>
-        <text class="t s" x="324" y="220" style="fill:#CDE7E4">news_copy_detection_pipeline · 태스크 7개</text>
+        <text class="t s" x="324" y="198" style="fill:#DCEFEC">Scheduler가 DAG를 순서대로 실행</text>
+        <text class="t s" x="324" y="220" style="fill:#DCEFEC">news_copy_detection_pipeline · 태스크 7개</text>
       
         <!-- Selenium / MySQL -->
         <rect class="box" x="304" y="290" width="164" height="96" rx="6"/>
