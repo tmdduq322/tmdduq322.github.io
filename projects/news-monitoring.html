@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>뉴스 복제 탐지 파이프라인 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css?v=5">
+<title>뉴스 모니터링 자동화 파이프라인 | 이승엽</title>
+<link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body>
 
@@ -21,77 +21,90 @@
 <section class="band detail">
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">프로젝트 목록으로</a><br>
-    <span class="badge ok">운영</span>
-    <h1>뉴스 복제 탐지 파이프라인</h1>
-    <p class="what">국내 24개 커뮤니티 게시글이 언론사 기사를 얼마나 베꼈는지 매일 계산하고, 결과와 AI 트렌드 요약을 노션으로 자동 보고</p>
+    <span class="badge ok">완료</span>
+    <h1>뉴스 모니터링 자동화 파이프라인</h1>
+    <p class="what">국내 24개 커뮤니티 게시글이 기사를 얼마나 베꼈는지 매일 계산하고, Gemini 이슈 요약과 함께 노션에 보고합니다. 서버는 매일 00:10에 스스로 켜지고, 작업이 끝나면 스스로 꺼집니다.</p>
     <dl class="strip">
-      <div><dt>기간</dt><dd>2025.03 ~ 2025.08</dd></div>
-      <div><dt>구분</dt><dd>굿모니터링 인턴</dd></div>
-      <div><dt>규모</dt><dd>커뮤니티 24곳, 매일</dd></div>
-      <div><dt>담당</dt><dd>수집부터 보고까지 전체</dd></div>
+      <div><dt>기간</dt><dd>2025.10 ~ 2026.01</dd></div>
+      <div><dt>구분</dt><dd>개인 프로젝트</dd></div>
+      <div><dt>규모</dt><dd>커뮤니티 24곳, 하루 2,000건 이상</dd></div>
+      <div><dt>담당</dt><dd>1인 개발</dd></div>
     </dl>
-    <div class="links"><a class="btn" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub 저장소</a></div>
+    <div class="links">
+      <a class="btn" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub 저장소</a>
+      <a class="btn" href="https://beneficial-saturday-d3f.notion.site/News_Monitoring-2d5994747fcc8114bc3bfb5cc6b28640" target="_blank" rel="noopener">노션 전체 기록</a>
+    </div>
   </div>
 </section>
 
 <section class="sec white">
   <div class="wrap">
-    <div class="sec-title"><h2>Airflow DAG</h2><p>모든 단계를 직접 만들었습니다</p></div>
-    <ol class="pipe">
-      <li class="mine"><b>병렬 수집</b><small>24곳을 2개 그룹으로 동시 수집</small></li>
-      <li class="mine"><b>병합·전처리</b><small>날짜별 병합, 텍스트 정제</small></li>
-      <li class="mine"><b>원문 추적</b><small>원문 검색, 복제율 계산</small></li>
-      <li class="mine"><b>적재</b><small>S3 단계별 보관 후 RDS</small></li>
-      <li class="mine"><b>보고</b><small>노션 DB 생성, Gemini 요약</small></li>
+    <div class="sec-title"><h2>결과</h2></div>
+    <div class="ex three" style="margin-top:0">
+      <div><small>하루 처리 시간</small><p class="big">8시간 → <b>4시간</b></p></div>
+      <div><small>EC2 여유 메모리</small><p class="big">400MB → <b>6GB</b></p></div>
+      <div><small>인스턴스 비용</small><p class="big">월 <b>24.96 USD</b> 절감 예상</p></div>
+    </div>
+    <p class="note">인턴십에서 스크립트를 직접 실행하고 멈추며 시간과 자원이 예상보다 많이 든다는 걸 겪었고, 그 경험을 바탕으로 수집부터 보고, 서버 종료까지 사람 손이 닿지 않는 파이프라인을 만들었습니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>Airflow DAG</h2><p>실제 태스크 이름 기준</p></div>
+    <ol class="pipe tight">
+      <li class="mine"><b>crawl_tasks</b><small>24개 사이트 그룹별 병렬 수집</small></li>
+      <li class="mine"><b>process_data</b><small>병합, 텍스트 전처리</small></li>
+      <li class="mine"><b>extract_tasks</b><small>원문 기사 추출, 복제율 계산</small></li>
+      <li class="mine"><b>save_to_mysql</b><small>S3 원본, MySQL 결과</small></li>
+      <li class="mine"><b>upload_to_notion</b><small>유사도 0.3 이상 보고</small></li>
+      <li class="mine"><b>gemini_summarize</b><small>상위 200건 이슈 요약</small></li>
+      <li class="mine"><b>instance_stop_now</b><small>boto3로 EC2 종료</small></li>
     </ol>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec white">
   <div class="wrap">
     <div class="sec-title"><h2>인프라 구성</h2></div>
     <table class="ledger boxed stack">
-      <thead><tr><th>위치</th><th>구성</th><th>역할</th></tr></thead>
+      <thead><tr><th>구성</th><th>기술</th><th>역할</th></tr></thead>
       <tbody>
-        <tr><th>로컬 워커</th><td>Airflow, Docker, Selenium</td><td class="muted">수집, 자연어 처리, 유사도 분석, S3 업로드</td></tr>
-        <tr><th>AWS S3</th><td>Data Lake</td><td class="muted">원본, 가공, 추출 결과를 단계마다 보관</td></tr>
-        <tr><th>AWS RDS</th><td>MySQL</td><td class="muted">최종 분석 결과와 메타데이터</td></tr>
-        <tr><th>외부 연동</th><td>Notion API, Gemini API</td><td class="muted">날짜별 보고서 생성, 당일 이슈 요약</td></tr>
+        <tr><th>스케줄</th><td>AWS EventBridge, crontab</td><td class="muted">매일 00:10 EC2 시작, 부팅 후 Docker 실행</td></tr>
+        <tr><th>실행 서버</th><td>EC2 t3.xlarge, Docker Compose</td><td class="muted">Airflow, MySQL, Selenium 컨테이너</td></tr>
+        <tr><th>저장</th><td>S3, MySQL, EBS</td><td class="muted">원본 백업, 분석 결과와 메타데이터</td></tr>
+        <tr><th>보고</th><td>Notion API, Gemini API</td><td class="muted">날짜별 DB 생성, 웹 게시로 읽기 전용 대시보드</td></tr>
+        <tr><th>보안</th><td>.env, .gitignore</td><td class="muted">AWS 키와 노션 토큰을 코드에서 분리</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="sec white ps">
+<section class="sec ps">
   <div class="wrap">
-    <div class="sec-title"><h2>설계와 문제 해결</h2></div>
+    <div class="sec-title"><h2>문제 해결</h2></div>
     <table class="ledger boxed stack">
       <thead><tr><th>주제</th><th>문제</th><th>해결과 효과</th></tr></thead>
       <tbody>
-        <tr><th>자동화</th><td class="muted">수집·가공·업로드를 로컬에서 하나씩 돌렸고, 실패 지점을 알기 어려움</td><td class="muted">단계마다 Airflow Task로 나눠 DAG로 묶고 Docker Compose로 환경 고정. <b>실패한 Task만 재실행</b> 가능</td></tr>
-        <tr><th>병렬 수집</th><td class="muted">24개 사이트를 순서대로 돌리면 수집 시간이 길어짐</td><td class="muted">사이트별 크롤러를 모듈로 분리하고 트래픽 기준 <b>2개 그룹 멀티프로세싱</b></td></tr>
-        <tr><th>복제율 계산</th><td class="muted">복제 여부를 판단할 기준이 필요함</td><td class="muted">여러 유사도 지표를 비교 실험한 뒤 <b>TF-IDF와 코사인 유사도</b> 선택</td></tr>
-        <tr><th>재처리</th><td class="muted">분석 로직을 바꿀 때마다 다시 크롤링하면 비용이 큼</td><td class="muted">단계별 결과를 S3에 남기고 최종 결과만 RDS에 적재. <b>저장된 원본으로 재처리</b></td></tr>
+        <tr><th>수작업 실행</th><td class="muted">수십 개 크롤링 스크립트를 로컬에서 직접 돌려야 했고, 의존성 관리가 어렵고 과부하로 데이터 유실 위험이 큼</td><td class="muted">전 과정을 Airflow DAG로 코드화하고, 멀티프로세싱 대신 사이트 부하를 고려한 <b>태스크 그룹 병렬 실행</b>으로 전환. Docker로 EC2에 이식</td></tr>
+        <tr><th>메모리 부족</th><td class="muted">t3.medium에서 Selenium 구동 중 OOM으로 시스템 정지, 여유 메모리 약 400MB</td><td class="muted">t3.xlarge로 상향, 불필요한 컨테이너 정리, 스왑 4GB 확보. 여유 메모리 약 6GB가 되어 태스크 그룹화를 다시 적용, <b>8시간 → 4시간</b></td></tr>
+        <tr><th>비용</th><td class="muted">고사양 인스턴스를 오래 켜 두면 비용이 커지고, 예상 종료 시각으로 끄면 작업 후에도 켜져 있는 시간이 생김</td><td class="muted">마지막 태스크에서 <b>boto3로 인스턴스를 즉시 종료</b>. 하루 약 3시간 절약 기준 월 24.96 USD 절감 예상</td></tr>
+        <tr><th>원문 매칭</th><td class="muted">게시글이 어떤 기사를 베꼈는지 찾아야 함</td><td class="muted">Okt로 제목 핵심 명사 추출 → 언론사명과 조합해 네이버 뉴스 API 검색 → 기사를 문장 단위로 나눠 <b>TF-IDF 코사인 유사도</b> 비교</td></tr>
       </tbody>
     </table>
-    <!-- TODO: 컨테이너 안 Chrome/Chromium 설치 문제를 겪었다면 행 추가 -->
-    <div class="ex">
-      <div><small>복제율 계산 흐름</small><p>네이버 뉴스 API로 원문 후보 검색 → KoNLPy(Okt) 형태소 분석 → TF-IDF 벡터 → 코사인 유사도</p></div>
-      <div><small>보고 흐름</small><p>RDS 결과로 노션 날짜별 DB 생성 → Gemini가 당일 핵심 이슈 요약을 페이지 상단에 삽입</p></div>
-    </div>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec white">
   <div class="wrap">
     <div class="sec-title"><h2>기술</h2></div>
     <table class="ledger boxed stack">
       <tbody>
-        <tr><th>스케줄링</th><td>Apache Airflow 2.x</td></tr>
-        <tr><th>수집</th><td>Selenium (Headless), Requests, BeautifulSoup</td></tr>
-        <tr><th>가공</th><td>Pandas, S3FS, SQLAlchemy</td></tr>
+        <tr><th>언어·처리</th><td>Python, Pandas, SQLAlchemy</td></tr>
+        <tr><th>수집</th><td>Selenium, BeautifulSoup4</td></tr>
         <tr><th>분석</th><td>scikit-learn (TF-IDF), KoNLPy (Okt)</td></tr>
-        <tr><th>인프라</th><td>Docker, Docker Compose, AWS S3, AWS RDS (MySQL)</td></tr>
+        <tr><th>스케줄링</th><td>Apache Airflow</td></tr>
+        <tr><th>인프라</th><td>AWS EC2, S3, EventBridge, Docker Compose, boto3</td></tr>
         <tr><th>보고</th><td>Notion API, Gemini API</td></tr>
       </tbody>
     </table>

@@ -8,7 +8,7 @@
 <meta property="og:title" content="이승엽 | 백엔드 개발자">
 <meta property="og:description" content="데이터의 흐름을 먼저 읽는 백엔드 개발자">
 <meta property="og:image" content="assets/profile.jpg">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 
@@ -54,8 +54,8 @@
   <div class="wrap">
     <div class="sec-title"><h2>일하는 방식</h2></div>
     <div class="principles">
-      <div><em>측정</em><b>비교해 보고 고릅니다</b><span>여러 유사도 지표를 실험한 뒤 복제율 계산 방식을 정했습니다.</span></div>
-      <div><em>자동화</em><b>손으로 돌리지 않게 만듭니다</b><span>로컬 수집 스크립트를 Airflow·Docker·AWS 파이프라인으로 옮겼습니다.</span></div>
+      <div><em>측정</em><b>비교해 보고 고릅니다</b><span>Mecab과 Okt, Jaccard와 TF-IDF를 비교해 데이터에 맞는 도구를 골랐습니다.</span></div>
+      <div><em>자동화</em><b>손으로 돌리지 않게 만듭니다</b><span>로컬에서 손으로 돌리던 스크립트를 EC2에서 스스로 켜지고 꺼지는 파이프라인으로 옮겼습니다.</span></div>
       <div><em>합의</em><b>나누기 전에 맞춥니다</b><span>팀 프로젝트에서 인터페이스 합의서를 먼저 쓰고 역할을 나눴습니다.</span></div>
     </div>
   </div>
@@ -107,36 +107,38 @@
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3><a href="projects/news-monitoring.html">뉴스 복제 탐지 파이프라인</a></h3>
-          <p class="what">24개 커뮤니티 게시글이 기사를 얼마나 베꼈는지 매일 계산하고 노션으로 자동 보고</p>
+          <h3><a href="projects/news-monitoring.html">뉴스 모니터링 자동화 파이프라인</a></h3>
+          <p class="what">24개 커뮤니티 게시글의 기사 복제율을 매일 계산해 노션에 보고하고, 끝나면 서버가 스스로 꺼지는 클라우드 파이프라인</p>
         </div>
-        <span class="badge ok">운영</span>
+        <span class="badge ok">완료</span>
       </div>
       <dl class="strip">
-        <div><dt>기간</dt><dd>2025.03 ~ 2025.08</dd></div>
-        <div><dt>구분</dt><dd>굿모니터링 인턴</dd></div>
-        <div><dt>규모</dt><dd>커뮤니티 24곳, 매일</dd></div>
-        <div><dt>담당</dt><dd>전 과정</dd></div>
+        <div><dt>기간</dt><dd>2025.10 ~ 2026.01</dd></div>
+        <div><dt>구분</dt><dd>개인 프로젝트</dd></div>
+        <div><dt>실행</dt><dd>매일 00:10 자동</dd></div>
+        <div><dt>담당</dt><dd>1인 개발</dd></div>
       </dl>
       <ol class="pipe">
-        <li class="mine"><b>병렬 수집</b><small>24곳, 2개 그룹 동시 수집</small></li>
-        <li class="mine"><b>전처리</b><small>날짜별 병합, 정제</small></li>
+        <li class="mine"><b>서버 기동</b><small>EventBridge가 EC2 시작</small></li>
+        <li class="mine"><b>병렬 수집</b><small>24곳 태스크 그룹 수집</small></li>
         <li class="mine"><b>원문 추적</b><small>TF-IDF 복제율 계산</small></li>
-        <li class="mine"><b>적재</b><small>S3 단계별 보관, RDS</small></li>
+        <li class="mine"><b>적재</b><small>S3 원본, MySQL 결과</small></li>
         <li class="mine"><b>보고</b><small>노션, Gemini 요약</small></li>
+        <li class="mine"><b>서버 종료</b><small>boto3로 즉시 종료</small></li>
       </ol>
       <h4>내가 해결한 문제</h4>
       <table class="ledger boxed stack">
         <tbody>
-          <tr><th>수작업 반복</th><td class="muted">로컬 스크립트를 Airflow DAG로 묶어 매일 자동 실행</td></tr>
-          <tr><th>수집 시간</th><td class="muted">사이트를 트래픽 기준 2개 그룹으로 나눠 멀티프로세싱</td></tr>
-          <tr><th>재처리 비용</th><td class="muted">단계별 결과를 S3에 남겨 다시 크롤링하지 않고 재처리</td></tr>
+          <tr><th>수작업 실행</th><td class="muted">수십 개 스크립트를 Airflow DAG로 묶고 EC2에서 매일 자동 실행</td></tr>
+          <tr><th>메모리 부족</th><td class="muted">t3.medium OOM을 사양 상향과 스왑으로 해결, 처리 시간 <b>8시간 → 4시간</b></td></tr>
+          <tr><th>클라우드 비용</th><td class="muted">작업이 끝나면 인스턴스가 스스로 꺼지게 해 <b>월 약 25달러 절감</b> 예상</td></tr>
         </tbody>
       </table>
       <div class="panel-foot">
-        <div class="tech"><span>Airflow</span><span>Docker</span><span>AWS S3·RDS</span><span>scikit-learn</span></div>
+        <div class="tech"><span>Airflow</span><span>Docker</span><span>AWS EC2·S3</span><span>EventBridge</span><span>scikit-learn</span></div>
         <div class="links">
           <a class="btn" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://beneficial-saturday-d3f.notion.site/News_Monitoring-2d5994747fcc8114bc3bfb5cc6b28640" target="_blank" rel="noopener">노션 기록</a>
           <a class="btn fill" href="projects/news-monitoring.html">설계 자세히</a>
         </div>
       </div>
@@ -147,7 +149,7 @@
       <thead><tr><th>프로젝트</th><th>내용</th><th>기술</th><th class="num">기간</th></tr></thead>
       <tbody>
         <tr><th><a href="projects/moaplan.html">모아플랜</a></th><td class="muted">목표 금액에 맞춰 금감원 공시 상품으로 예·적금 가입 계획을 세우는 LLM Agent. 금리·세금 같은 용어 질문은 RAG로 근거와 출처를 붙여 답하고, LLM 장애 시 규칙 기반으로 대체</td><td class="muted">FastAPI, LangGraph, Chroma</td><td class="num muted">2026.11</td></tr>
-                <tr><th><a href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener">빨래건조대 IoT</a></th><td class="muted">센서 데이터로 건조 상태를 판단해 앱으로 알림</td><td class="muted">ESP32, Flutter</td><td class="num muted">2025.09 ~ 2025.11</td></tr>
+        <tr><th><a href="https://beneficial-saturday-d3f.notion.site/Smart_Drying_Rack-2f0994747fcc80d6abdfc1b3f716e68d" target="_blank" rel="noopener">스마트 빨래건조대</a><br><a href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener" style="font-size:13px;font-weight:400">GitHub</a></th><td class="muted">ESP32 센서 → 라즈베리파이(MQTT) → Firebase → Flutter 앱으로 이어지는 IoT 시스템. XGBoost로 건조 시간 예측, 전송 지연 1초 미만. 3인 중 앱·서버·통신 담당</td><td class="muted">MQTT, Firebase, Flutter</td><td class="num muted">2025.09 ~ 2025.11</td></tr>
         <tr><th><a href="assets/docs/woori-wonder-order.pdf" target="_blank" rel="noopener">우리은행 공모전</a></th><td class="muted">원더라이프 × WONDER 주문서: 고지서·장부·음성을 AI가 주문서로 만들고, 이상 거래만 행원이 확인하는 시니어 뱅킹 기획</td><td class="muted">기획서 PDF</td><td class="num muted">2026.10</td></tr>
         <tr><th><a href="https://github.com/shinhoonkyoglong/-Pleos_DriveProbe" target="_blank" rel="noopener">현대차 공모전</a></th><td class="muted">계속운전: 조향 데이터로 운전자 피로를 감지해 공조·음성·휴게소 경유지 안내로 단계별 개입하는 차량용 앱. 출발 전 반응 체크와 피로 점수 계산 담당</td><td class="muted">Pleos Connect 앱, 팀</td><td class="num muted">2026.10</td></tr>
       </tbody>
@@ -165,11 +167,11 @@
         <tr><th>Backend</th><td>Java, Spring Boot</td><td><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></td><td class="muted">Risk Radar, SSAFY</td></tr>
         <tr><th>Backend</th><td>Spring Security, OAuth2, JWT</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">Risk Radar</td></tr>
         <tr><th>Backend</th><td>Spring Scheduler, Spring Batch</td><td><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></td><td class="muted">Risk Radar</td></tr>
-        <tr><th>Database</th><td>MySQL</td><td><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></td><td class="muted">뉴스 파이프라인 (RDS)</td></tr>
+        <tr><th>Database</th><td>MySQL</td><td><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></td><td class="muted">뉴스 모니터링</td></tr>
         <tr><th>Database</th><td>Oracle SQL, SQLite</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">SSAFY, 모아플랜</td></tr>
-        <tr><th>Data</th><td>Airflow, Pandas</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 파이프라인</td></tr>
-        <tr><th>Data</th><td>Selenium, scikit-learn, KoNLPy</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 파이프라인</td></tr>
-        <tr><th>Infra</th><td>Docker, AWS S3·RDS, Git</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 파이프라인</td></tr>
+        <tr><th>Data</th><td>Airflow, Pandas</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 모니터링, 인턴십</td></tr>
+        <tr><th>Data</th><td>Selenium, scikit-learn, KoNLPy</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 모니터링, 인턴십</td></tr>
+        <tr><th>Infra</th><td>Docker, AWS EC2·S3·EventBridge, Git</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">뉴스 모니터링, 인턴십</td></tr>
         <tr><th>AI</th><td>Python, FastAPI, LangGraph, Chroma</td><td><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></td><td class="muted">모아플랜</td></tr>
         <tr><th>Frontend</th><td>HTML, CSS, JavaScript, Vue.js</td><td><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></td><td class="muted">SSAFY</td></tr>
       </tbody>
@@ -192,8 +194,9 @@
     <table class="ledger boxed stack" style="margin-top:16px">
       <tbody>
         <tr><th>SSAFY 16기</th><td class="muted">Java 백엔드 과정, AI 코어 프로젝트 2회 1인 수행</td><td class="num muted">2026.07 ~ 현재</td></tr>
-        <tr><th>굿모니터링</th><td class="muted">데이터 엔지니어링 인턴, 크롤링·원문 추출 파이프라인</td><td class="num muted">2025.03 ~ 2025.08</td></tr>
+        <tr><th><a href="https://beneficial-saturday-d3f.notion.site/2ef994747fcc81f7bfb8d8beeffb0676" target="_blank" rel="noopener">굿모니터링</a></th><td class="muted">데이터 엔지니어링 인턴. 커뮤니티 크롤러 설계(월 5만 건 이상 수집), 형태소 분석기·유사도 모델 비교 선정, 데이터 노이즈 80% 이상 제거</td><td class="num muted">2025.03 ~ 2025.08</td></tr>
         <tr><th>동의대학교</th><td class="muted">컴퓨터공학과 학사, 학점 3.35</td><td class="num muted">2020.03 ~ 2026.02</td></tr>
+        <tr><th><a href="https://beneficial-saturday-d3f.notion.site/2ef994747fcc8106a6d3fa11c89c9289" target="_blank" rel="noopener">대외활동 Viewsan</a></th><td class="muted">외국인 관광 가이드·영어회화 동아리. 26기 영상팀장 겸 임원, 부산박물관·다도·한복 체험 가이드, 30명 이상 행사 기획·운영</td><td class="num muted">2024.03 ~ 2025.01</td></tr>
         <tr><th>자격증</th><td class="muted">정보처리기사 (2025.12), SQLD (2026.12)</td><td class="num muted"></td></tr>
       </tbody>
     </table>

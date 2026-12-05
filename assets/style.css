@@ -230,3 +230,10 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84em; bac
 .contact .btn { background: transparent; color: #fff; border-color: #fff; }
 .contact .btn:hover { background: rgba(255,255,255,0.1); }
 .contact .btn.fill { background: #fff; color: var(--navy-deep); }
+
+/* 수치 3칸 */
+.ex.three { grid-template-columns: repeat(3, 1fr); }
+.ex .big { font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.ex .big b { color: var(--navy); }
+@media (max-width: 860px) { .ex.three { grid-template-columns: 1fr; } }
+.pipe.tight b { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 12.5px; font-weight: 500; word-break: break-all; }
