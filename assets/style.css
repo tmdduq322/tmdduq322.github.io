@@ -284,3 +284,21 @@ b, strong { font-weight: 700; }
 .skill.dim .name { font-weight: 500; }
 .skill.dim .lv i { background: var(--rule); }
 .skill.dim .lv.l3 i, .skill.dim .lv.l2 i:nth-child(-n+2), .skill.dim .lv.l1 i:first-child { background: var(--faint); }
+
+/* 선으로만 나누기 (상자 없음) */
+/* 일하는 방식: 세 항목 사이 세로선 */
+.ways { gap: 0; border-top: 1px solid var(--ink); }
+.ways > div { padding: 18px 24px 4px; }
+.ways > div:first-child { padding-left: 0; }
+.ways > div + div { border-left: 1px solid var(--rule); }
+/* 프로젝트 왼쪽 정보: 항목 사이 가로선 */
+.job dl { gap: 0; border-top: 1px solid var(--ink); }
+.job dl > div { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+/* 문제 해결: 줄 사이 가로선 */
+.fix { gap: 0; border-top: 1px solid var(--ink); margin-top: 8px; }
+.fix li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 860px) {
+  .ways > div { padding: 16px 0 8px; }
+  .ways > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .job dl > div:nth-child(odd) { padding-right: 12px; }
+}
