@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>굿모니터링 인턴 | 이승엽</title>
+<link rel="stylesheet" href="../assets/style.css?v=11">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="name">이승엽</a>
+    <ul>
+      <li><a href="../index.html#career">이력</a></li>
+      <li><a href="../index.html#contact">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="band detail">
+  <div class="wrap">
+    <a class="crumb" href="../index.html#career">이력으로</a><br>
+    <span class="badge ok">인턴 수료</span>
+    <h1>굿모니터링 데이터 엔지니어링 인턴</h1>
+    <p class="what">온라인 커뮤니티에 퍼지는 뉴스 복제 게시글을 찾기 위해, 20여 개 사이트의 게시글을 수집하고 뉴스 원문과의 유사도를 판별하는 핵심 엔진을 개발했습니다.</p>
+    <dl class="strip">
+      <div><dt>기간</dt><dd>2025.03 ~ 2025.08</dd></div>
+      <div><dt>회사</dt><dd>(주)굿모니터링, 부산 센텀</dd></div>
+      <div><dt>직무</dt><dd>데이터 수집·가공 인턴</dd></div>
+      <div><dt>담당</dt><dd>수집부터 원문 추출, 전처리까지</dd></div>
+    </dl>
+    <div class="links">
+      <a class="btn" href="http://www.goodmonitoring.com/" target="_blank" rel="noopener">회사 홈페이지</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>결과</h2></div>
+    <div class="ex three" style="margin-top:0">
+      <div><small>월 평균 수집량</small><p class="big"><b>5만 건</b> 이상, 누락 없이</p></div>
+      <div><small>데이터 노이즈</small><p class="big"><b>80%</b> 이상 제거</p></div>
+      <div><small>카피 기사 분류 속도</small><p class="big">수작업 대비 <b>약 3배</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>데이터 흐름</h2><p class="pipe-legend"><i></i>담당 기능</p></div>
+    <ol class="pipe">
+      <li class="mine"><b>게시글 수집</b><small>커뮤니티별 Selenium 크롤러</small></li>
+      <li class="mine"><b>전처리</b><small>형태소 분석, 불용어·저작권 문구 제거</small></li>
+      <li class="mine"><b>원문 검색</b><small>네이버 뉴스 API</small></li>
+      <li class="mine"><b>본문 추출</b><small>언론사별 본문 태그 정리</small></li>
+      <li class="mine"><b>복제율 판별</b><small>TF-IDF 코사인 유사도</small></li>
+    </ol>
+    <p class="note">모니터링팀과 소통하며 분석 정확도를 높이는 업무 흐름 개선에도 함께 참여했습니다.</p>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>도구 비교와 선택</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>비교</th><th>후보</th><th>판단</th><th>선택</th></tr></thead>
+      <tbody>
+        <tr><th>형태소 분석기</th><td>Mecab vs Okt</td><td class="muted">Mecab은 라이브러리가 크고 사전을 직접 관리해야 하며, 커뮤니티 텍스트에서 정확도도 더 낮았음</td><td><b>Okt</b></td></tr>
+        <tr><th>유사도 모델</th><td>Jaccard vs TF-IDF</td><td class="muted">Jaccard는 단어 겹침만 보고, TF-IDF는 단어 중요도와 문맥 유사성까지 반영해 예외 사례에서도 더 정확했음</td><td><b>TF-IDF + 코사인</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec ps">
+  <div class="wrap">
+    <div class="sec-title"><h2>문제 해결</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>주제</th><th>문제</th><th>해결과 효과</th></tr></thead>
+      <tbody>
+        <tr><th>수집 엔진</th><td class="muted">디시인사이드, 펨코, 루리웹 등 사이트마다 HTML 구조가 다르고 동적 로딩이 많음</td><td class="muted">사이트별 크롤링 로직을 모듈화하고 명시적 대기를 적용, 단계마다 검수용 출력 파일 생성. <b>월 5만 건 이상</b> 안정 수집</td></tr>
+        <tr><th>텍스트 노이즈</th><td class="muted">신조어, 오탈자, 특수문자가 유사도 정확도를 떨어뜨림</td><td class="muted">형태소 분석기 비교 후 Okt 적용, 뉴스용 불용어·저작권 문구 사전 구축. <b>노이즈 80% 이상 제거</b>, 판별 시간 단축</td></tr>
+        <tr><th>복제 판별</th><td class="muted">게시글이 기사를 무단 복제했는지 정량 기준이 없음</td><td class="muted">TF-IDF 코사인 유사도로 판별하고 0.5 이상, 0.9 이상 구간으로 나눠 정밀 분류. <b>수작업 대비 약 3배</b> 빠름</td></tr>
+        <tr><th>원문 본문 추출</th><td class="muted">네이버 뉴스 API 결과가 언론사 자체 페이지로 연결돼 본문 추출이 까다로움</td><td class="muted">언론사별 본문 태그를 정리해 대응했지만, 수백 개 언론사를 하드코딩하는 방식은 유지보수와 정확도에 <b>한계가 있음을 확인</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>배운 점</h2></div>
+    <div class="ex three" style="margin-top:0">
+      <div><small>데이터 품질이 먼저</small><p>많이 모은 뒤 나중에 다듬는 것보다, 분석 목적에 맞는 품질의 데이터를 먼저 확보하는 게 시간과 메모리를 아낀다는 걸 배웠습니다.</p></div>
+      <div><small>규칙 기반의 한계</small><p>사이트마다 맞춘 규칙은 변화하는 웹 환경에서 버티기 어렵고, 손으로 돌리는 작업은 자원이 많이 든다는 걸 겪었습니다.</p></div>
+      <div><small>도메인에 맞는 도구</small><p>절대적으로 좋은 기술은 없고, 라이브러리 크기·관리 비용·정밀도를 따져 데이터에 맞는 도구를 고르는 게 중요했습니다.</p></div>
+    </div>
+    <div class="repo" style="margin-top:28px">
+      <span>이후 이어진 프로젝트</span>
+      <a href="news-monitoring.html" style="font-family:inherit">손으로 돌리던 수집을 Airflow·EC2로 완전 자동화한 뉴스 모니터링 파이프라인</a>
+    </div>
+    <nav class="pager" aria-label="이동">
+      <a href="../index.html#career">이력으로</a>
+      <a href="viewsan.html">다음: Viewsan 대외활동</a>
+    </nav>
+  </div>
+</section>
+</body>
+</html>
