@@ -254,3 +254,27 @@ b, strong { font-weight: 700; }
   .fig.scroll { overflow-x: auto; }
   .fig.scroll .arch-svg { min-width: 760px; }
 }
+
+/* ---------- 박스 요소 ---------- */
+.btn { display: inline-block; padding: 9px 18px; border: 1.5px solid var(--flow); color: var(--flow); background: transparent; font-size: 15px; font-weight: 700; text-decoration: none; line-height: 1.4; }
+.btn:hover { background: var(--flow-soft); color: var(--flow); text-decoration: none; }
+.btn.fill { background: var(--flow); color: #FFFFFF; }
+.btn.fill:hover { background: #034440; border-color: #034440; color: #FFFFFF; }
+.links { gap: 8px; }
+.job-foot .links, .out .links { gap: 8px; }
+.job-foot .stack, .others .tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.job-foot .stack span, .others .tech span { border: 1px solid var(--rule); background: #F8F9F6; color: var(--sub); font-size: 14px; font-weight: 500; padding: 3px 10px; }
+.others .tech { margin-top: 8px; }
+.others .tech span { font-size: 13px; padding: 2px 8px; }
+.job dd, .facts-row dd, .strip dd { font-weight: 700; }
+.job .what, .others p { color: var(--ink); opacity: 0.86; }
+.job .what b, .others p b, .ways p b, .year li p b { color: var(--ink); font-weight: 700; }
+
+/* 기록 종류 구분 */
+.year .kind { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; margin-right: 8px; border: 1px solid currentColor; vertical-align: 1px; }
+.kind.k-proj    { color: #06625D; background: #DDEDEA; }
+.kind.k-edu     { color: #24477A; background: #E1E8F2; }
+.kind.k-cert    { color: #7A4E00; background: #F3E8D2; }
+.kind.k-contest { color: #5B3F8C; background: #E9E3F3; }
+.kind.k-work    { color: #8A3324; background: #F4E1DC; }
+.kind.k-act     { color: #3D4843; background: #E3E6E2; }
