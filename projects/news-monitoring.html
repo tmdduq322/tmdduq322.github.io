@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>뉴스 복제 탐지 파이프라인 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 
@@ -18,107 +18,88 @@
   </div>
 </header>
 
-<div class="sheet">
-<main class="wrap">
-
-  <section class="detail-head">
-    <a class="crumb" href="../index.html#projects">프로젝트 목록으로</a>
-    <span class="status ok">운영</span>
+<section class="band detail">
+  <div class="wrap">
+    <a class="crumb" href="../index.html#projects">프로젝트 목록으로</a><br>
+    <span class="badge ok">운영</span>
     <h1>뉴스 복제 탐지 파이프라인</h1>
-    <p class="what">국내 24개 커뮤니티 게시글이 언론사 기사를 얼마나 베꼈는지 매일 계산하고, 결과와 AI 트렌드 요약을 노션으로 자동 보고합니다.</p>
-    <dl class="facts">
+    <p class="what">국내 24개 커뮤니티 게시글이 언론사 기사를 얼마나 베꼈는지 매일 계산하고, 결과와 AI 트렌드 요약을 노션으로 자동 보고</p>
+    <dl class="strip">
       <div><dt>기간</dt><dd>2025.03 ~ 2025.08</dd></div>
       <div><dt>구분</dt><dd>굿모니터링 인턴</dd></div>
-      <div><dt>규모</dt><dd>커뮤니티 24곳, 매일 실행</dd></div>
+      <div><dt>규모</dt><dd>커뮤니티 24곳, 매일</dd></div>
       <div><dt>담당</dt><dd>수집부터 보고까지 전체</dd></div>
     </dl>
-    <div class="project-links"><a href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub 저장소</a></div>
-    <hr class="double-rule">
-  </section>
+    <div class="links"><a class="btn" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub 저장소</a></div>
+  </div>
+</section>
 
-  <section class="row">
-    <h2>구성</h2>
-    <div class="row-body">
-      <div class="diagram">
-        <div class="lane">
-          <div class="node"><b>로컬 워커</b><span>Airflow, Docker, Selenium</span></div>
-          <span class="to" aria-hidden="true">›</span>
-          <div class="node"><b>AWS S3</b><span>원본, 가공, 추출 결과를 단계별 보관</span></div>
-          <span class="to" aria-hidden="true">›</span>
-          <div class="node"><b>AWS RDS</b><span>최종 분석 결과 (MySQL)</span></div>
-          <span class="to" aria-hidden="true">›</span>
-          <div class="node"><b>Notion, Gemini</b><span>날짜별 보고서, 트렌드 요약</span></div>
-        </div>
-      </div>
-      <table class="ledger" style="margin-top:24px">
-        <thead><tr><th>순서</th><th>Airflow Task</th><th>하는 일</th></tr></thead>
-        <tbody>
-          <tr><th>1</th><td>병렬 수집</td><td class="muted">24개 사이트를 2개 그룹으로 나눠 동시에 수집</td></tr>
-          <tr><th>2</th><td>병합·전처리</td><td class="muted">날짜별로 합치고 텍스트 정제</td></tr>
-          <tr><th>3</th><td>원문 추적</td><td class="muted">원문 기사를 찾아 복제율 계산, 결과를 S3에 저장</td></tr>
-          <tr><th>4</th><td>DB 적재</td><td class="muted">S3의 최종 결과를 RDS로 적재</td></tr>
-          <tr><th>5</th><td>보고</td><td class="muted">노션 날짜별 DB 생성, Gemini 요약 삽입</td></tr>
-        </tbody>
-      </table>
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>Airflow DAG</h2><p>모든 단계를 직접 만들었습니다</p></div>
+    <ol class="pipe">
+      <li class="mine"><b>병렬 수집</b><small>24곳을 2개 그룹으로 동시 수집</small></li>
+      <li class="mine"><b>병합·전처리</b><small>날짜별 병합, 텍스트 정제</small></li>
+      <li class="mine"><b>원문 추적</b><small>원문 검색, 복제율 계산</small></li>
+      <li class="mine"><b>적재</b><small>S3 단계별 보관 후 RDS</small></li>
+      <li class="mine"><b>보고</b><small>노션 DB 생성, Gemini 요약</small></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>인프라 구성</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>위치</th><th>구성</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><th>로컬 워커</th><td>Airflow, Docker, Selenium</td><td class="muted">수집, 자연어 처리, 유사도 분석, S3 업로드</td></tr>
+        <tr><th>AWS S3</th><td>Data Lake</td><td class="muted">원본, 가공, 추출 결과를 단계마다 보관</td></tr>
+        <tr><th>AWS RDS</th><td>MySQL</td><td class="muted">최종 분석 결과와 메타데이터</td></tr>
+        <tr><th>외부 연동</th><td>Notion API, Gemini API</td><td class="muted">날짜별 보고서 생성, 당일 이슈 요약</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec white ps">
+  <div class="wrap">
+    <div class="sec-title"><h2>설계와 문제 해결</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>주제</th><th>문제</th><th>해결과 효과</th></tr></thead>
+      <tbody>
+        <tr><th>자동화</th><td class="muted">수집·가공·업로드를 로컬에서 하나씩 돌렸고, 실패 지점을 알기 어려움</td><td class="muted">단계마다 Airflow Task로 나눠 DAG로 묶고 Docker Compose로 환경 고정. <b>실패한 Task만 재실행</b> 가능</td></tr>
+        <tr><th>병렬 수집</th><td class="muted">24개 사이트를 순서대로 돌리면 수집 시간이 길어짐</td><td class="muted">사이트별 크롤러를 모듈로 분리하고 트래픽 기준 <b>2개 그룹 멀티프로세싱</b></td></tr>
+        <tr><th>복제율 계산</th><td class="muted">복제 여부를 판단할 기준이 필요함</td><td class="muted">여러 유사도 지표를 비교 실험한 뒤 <b>TF-IDF와 코사인 유사도</b> 선택</td></tr>
+        <tr><th>재처리</th><td class="muted">분석 로직을 바꿀 때마다 다시 크롤링하면 비용이 큼</td><td class="muted">단계별 결과를 S3에 남기고 최종 결과만 RDS에 적재. <b>저장된 원본으로 재처리</b></td></tr>
+      </tbody>
+    </table>
+    <!-- TODO: 컨테이너 안 Chrome/Chromium 설치 문제를 겪었다면 행 추가 -->
+    <div class="ex">
+      <div><small>복제율 계산 흐름</small><p>네이버 뉴스 API로 원문 후보 검색 → KoNLPy(Okt) 형태소 분석 → TF-IDF 벡터 → 코사인 유사도</p></div>
+      <div><small>보고 흐름</small><p>RDS 결과로 노션 날짜별 DB 생성 → Gemini가 당일 핵심 이슈 요약을 페이지 상단에 삽입</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="row">
-    <h2>설계와<br>문제 해결</h2>
-    <div class="row-body">
-      <div class="decision">
-        <h3>수작업 스크립트를 자동화 파이프라인으로</h3>
-        <dl>
-          <dt>문제</dt><dd>수집, 가공, 업로드를 로컬에서 하나씩 돌려야 했고, 중간에 실패하면 어디서 멈췄는지 알기 어려웠습니다.</dd>
-          <dt>해결</dt><dd>단계마다 Airflow Task로 나눠 DAG로 묶고, Docker Compose로 실행 환경을 고정했습니다.</dd>
-          <dt>효과</dt><dd>단계별 성공과 실패가 보이고, 실패한 Task만 다시 실행할 수 있습니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>24개 사이트 병렬 수집</h3>
-        <dl>
-          <dt>설계</dt><dd>사이트별 크롤러를 모듈로 분리하고, 트래픽 규모에 따라 2개 그룹으로 나눠 멀티프로세싱으로 수집했습니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>복제율 계산 방식 고르기</h3>
-        <dl>
-          <dt>과정</dt><dd>여러 유사도 지표를 비교 실험한 뒤, 게시글과 원문 기사 본문을 비교하는 방식으로 <b>TF-IDF와 코사인 유사도</b>를 택했습니다.</dd>
-          <dt>흐름</dt><dd>네이버 뉴스 API로 원문 후보를 찾고, KoNLPy(Okt)로 형태소를 분석한 뒤 유사도로 복제율을 냅니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>단계별로 남겨서 다시 크롤링하지 않기</h3>
-        <dl>
-          <dt>설계</dt><dd>원본, 가공, 추출 결과를 S3에 단계마다 남기고 최종 결과만 RDS에 적재했습니다.</dd>
-          <dt>효과</dt><dd>분석 로직을 바꿔도 저장된 원본으로 다시 처리할 수 있습니다.</dd>
-        </dl>
-      </div>
-      <!-- TODO: 컨테이너 안 Chrome/Chromium 설치 문제를 겪었다면 여기에 문제 해결 항목 추가 -->
-    </div>
-  </section>
-
-  <section class="row">
-    <h2>기술</h2>
-    <div class="row-body">
-      <table class="ledger">
-        <tbody>
-          <tr><th>스케줄링</th><td>Apache Airflow 2.x</td></tr>
-          <tr><th>수집</th><td>Selenium (Headless), Requests, BeautifulSoup</td></tr>
-          <tr><th>가공</th><td>Pandas, S3FS, SQLAlchemy</td></tr>
-          <tr><th>분석</th><td>scikit-learn (TF-IDF), KoNLPy (Okt)</td></tr>
-          <tr><th>인프라</th><td>Docker, Docker Compose, AWS S3, AWS RDS (MySQL)</td></tr>
-          <tr><th>보고</th><td>Notion API, Gemini API</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="프로젝트 이동">
-    <a href="moaplan.html">이전 프로젝트: 모아플랜</a>
-    <a href="../index.html#projects">프로젝트 목록</a>
-  </nav>
-</main>
-</div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>기술</h2></div>
+    <table class="ledger boxed stack">
+      <tbody>
+        <tr><th>스케줄링</th><td>Apache Airflow 2.x</td></tr>
+        <tr><th>수집</th><td>Selenium (Headless), Requests, BeautifulSoup</td></tr>
+        <tr><th>가공</th><td>Pandas, S3FS, SQLAlchemy</td></tr>
+        <tr><th>분석</th><td>scikit-learn (TF-IDF), KoNLPy (Okt)</td></tr>
+        <tr><th>인프라</th><td>Docker, Docker Compose, AWS S3, AWS RDS (MySQL)</td></tr>
+        <tr><th>보고</th><td>Notion API, Gemini API</td></tr>
+      </tbody>
+    </table>
+    <nav class="pager" aria-label="프로젝트 이동">
+      <a href="risk-radar.html">이전: Risk Radar</a>
+      <a href="../index.html#projects">프로젝트 목록</a>
+    </nav>
+  </div>
+</section>
 </body>
 </html>

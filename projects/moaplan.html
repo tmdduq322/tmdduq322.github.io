@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>모아플랜 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=3">
 </head>
 <body>
 
@@ -18,119 +18,85 @@
   </div>
 </header>
 
-<div class="sheet">
-<main class="wrap">
-
-  <section class="detail-head">
-    <a class="crumb" href="../index.html#projects">프로젝트 목록으로</a>
-    <span class="status ok">완료</span>
+<section class="band detail">
+  <div class="wrap">
+    <a class="crumb" href="../index.html#projects">프로젝트 목록으로</a><br>
+    <span class="badge ok">완료</span>
     <h1>모아플랜</h1>
-    <p class="what">"1년 동안 세후 500만 원 모으고 싶어" 같은 목표를 받아, 금감원 공시 상품과 한국은행 금리 데이터로 가입 계획까지 세워주는 LLM Agent 서비스입니다.</p>
-    <dl class="facts">
+    <p class="what">"1년 동안 세후 500만 원 모으고 싶어" 같은 목표를 받아, 금감원 공시 상품과 한국은행 금리 데이터로 가입 계획까지 세워주는 LLM Agent 서비스</p>
+    <dl class="strip">
       <div><dt>기간</dt><dd>2026.11</dd></div>
       <div><dt>구분</dt><dd>SSAFY AI 코어 프로젝트</dd></div>
       <div><dt>인원</dt><dd>1명</dd></div>
       <div><dt>검증</dt><dd>자동 검증 58개 통과</dd></div>
     </dl>
-    <div class="project-links"><a href="#" target="_blank" rel="noopener">GitHub 저장소</a><!-- TODO: 저장소 주소 --></div>
-    <hr class="double-rule">
-  </section>
+    <div class="links"><a class="btn" href="#" target="_blank" rel="noopener">GitHub 저장소</a></div><!-- TODO: 저장소 주소 -->
+  </div>
+</section>
 
-  <section class="row">
-    <h2>구성</h2>
-    <div class="row-body">
-      <div class="diagram">
-        <div class="lane">
-          <div class="node"><b>화면</b><span>대화, 계획 관리, 실행 로그</span></div>
-          <span class="to" aria-hidden="true">›</span>
-          <div class="node"><b>FastAPI</b><span>요청 처리, 계획 저장(SQLite)</span></div>
-          <span class="to" aria-hidden="true">›</span>
-          <div class="node"><b>메인 Agent</b><span>분석, 계획, 실행, 판단, 재계획, 응답</span></div>
-        </div>
-        <div class="lane">
-          <div class="node"><b>금감원 Tool</b><span>예·적금 상품 목록과 상세</span></div>
-          <div class="node"><b>ECOS Tool</b><span>기준금리, 물가</span></div>
-          <div class="node"><b>카카오 Tool</b><span>근처 은행 지점</span></div>
-          <div class="node"><b>RAG Tool</b><span>용어·제도 질문</span></div>
-        </div>
-        <div class="lane">
-          <div class="node"><b>이벤트 버스</b><span>단계, Tool 호출, LLM 판단 발행</span></div>
-          <span class="to" aria-hidden="true">›</span>
-          <div class="node"><b>로깅 서브 Agent</b><span>LLM 없이 세션 단위로 저장</span></div>
-        </div>
-      </div>
-      <p class="diagram-note">혼자 진행한 프로젝트로, 기획부터 화면까지 모든 구성 요소를 직접 만들었습니다.</p>
-    </div>
-  </section>
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>Agent 흐름</h2><p>LangGraph로 구성, 조건을 못 맞추면 재계획</p></div>
+    <ol class="pipe">
+      <li class="mine"><b>요청 분석</b><small>목표 금액, 기간, 조건 추출</small></li>
+      <li class="mine"><b>계획</b><small>LLM이 Tool 선택, 규칙이 검증</small></li>
+      <li class="mine"><b>Tool 실행</b><small>금감원, ECOS, 카카오, RAG</small></li>
+      <li class="mine"><b>판단</b><small>세후 수령액 계산, 조건 충족 확인</small></li>
+      <li class="mine"><b>재계획</b><small>미충족 시 범위 확장</small></li>
+      <li class="mine"><b>응답</b><small>추천 근거, 제외 사유</small></li>
+    </ol>
+  </div>
+</section>
 
-  <section class="row">
-    <h2>설계와<br>문제 해결</h2>
-    <div class="row-body">
-      <div class="decision">
-        <h3>Tool은 LLM이 고르고, 규칙이 검증한다</h3>
-        <dl>
-          <dt>문제</dt><dd>처음엔 규칙으로만 Tool을 정해서, LLM이 명세를 보고 Tool을 고른다는 요구사항을 충족하지 못했습니다.</dd>
-          <dt>해결</dt><dd>Tool을 이름, 설명, 입력 스키마로 레지스트리에 등록하고 LLM이 고르게 바꿨습니다. 잘못 고르면 규칙이 걸러냅니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>모델 호출 한도(429)로 응답이 끊김</h3>
-        <dl>
-          <dt>문제</dt><dd>개발 도중 쓰던 모델이 호출 한도에 걸려 응답이 멈췄습니다.</dd>
-          <dt>해결</dt><dd>다른 모델로 바꾸면서, 모델마다 다른 옵션은 LLM 생성 모듈 한 곳에서만 처리하게 정리했습니다.</dd>
-          <dt>결과</dt><dd>LLM 호출이 실패하면 <b>규칙 기반 분석과 계획</b>으로 대신해 서비스가 멈추지 않습니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>조건을 못 맞출 때만, 정해진 순서로 넓힌다</h3>
-        <dl>
-          <dt>설계</dt><dd>세후 수령액과 필요 월 납입액을 직접 계산하고, 맞는 상품이 없을 때만 복리·자유적립, 저축은행, 기간 순으로 범위를 넓힙니다. 사용자가 기간을 정했다면 기간은 늘리지 않습니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>로깅을 Agent에서 떼어냄</h3>
-        <dl>
-          <dt>설계</dt><dd>메인 Agent는 이벤트만 발행하고, 로깅 서브 Agent가 구독해 저장합니다.</dd>
-          <dt>효과</dt><dd>Agent 흐름을 바꿔도 로그 코드는 그대로이고, 화면에서 실행 단계와 재계획 과정을 보여줄 수 있습니다.</dd>
-        </dl>
-      </div>
-      <div class="decision">
-        <h3>외부 데이터 이용 조건 지키기</h3>
-        <dl>
-          <dt>설계</dt><dd>카카오 응답은 저장이 금지라 매번 조회하고, 공시 금리는 바꾸지 않고 출처와 기준월을 표시하며, 금감원 응답은 요청 단위로 캐시해 호출을 줄였습니다.</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>Tool 구성</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>Tool</th><th>데이터</th><th>이용 조건 준수</th></tr></thead>
+      <tbody>
+        <tr><th>금감원</th><td>예·적금 상품 목록, 상세</td><td class="muted">공시 금리는 바꾸지 않고 출처·기준월 표시, 요청 단위 캐시</td></tr>
+        <tr><th>ECOS</th><td>기준금리, 물가</td><td class="muted">값 변경 없이 기준 시점 표시</td></tr>
+        <tr><th>카카오 로컬</th><td>근처 은행 지점</td><td class="muted">응답 저장 금지라 매번 조회</td></tr>
+        <tr><th>RAG</th><td>용어·제도 질문</td><td class="muted">근거 문서로만 답하고 출처 표시</td></tr>
+      </tbody>
+    </table>
+    <p class="note">모든 Tool은 이름, 설명, 입력 스키마로 레지스트리에 등록하고 성공·실패 응답 형식을 통일했습니다. 실행 이벤트는 이벤트 버스로 발행해 로깅 서브 Agent가 따로 저장합니다.</p>
+  </div>
+</section>
 
-  <section class="row">
-    <h2>검증</h2>
-    <div class="row-body">
-      <p>상황이 다른 가상 사용자 여러 명을 정해 대화 시나리오를 돌리며 버그를 고쳤고, 주요 기능을 확인하는 자동 검증 스크립트 58개 항목을 모두 통과했습니다.</p>
-    </div>
-  </section>
+<section class="sec white ps">
+  <div class="wrap">
+    <div class="sec-title"><h2>설계와 문제 해결</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>주제</th><th>문제</th><th>해결과 효과</th></tr></thead>
+      <tbody>
+        <tr><th>Tool 선택</th><td class="muted">규칙으로만 Tool을 정해 "LLM이 명세를 보고 고른다"는 요구사항 미충족</td><td class="muted">LLM이 레지스트리 명세를 보고 고르고, <b>잘못 고르면 규칙이 걸러냄</b></td></tr>
+        <tr><th>호출 한도(429)</th><td class="muted">개발 도중 쓰던 모델이 호출 한도에 걸려 응답이 멈춤</td><td class="muted">모델을 교체하고 옵션 차이는 LLM 생성 모듈 한 곳에서 처리. LLM 실패 시 <b>규칙 기반으로 대체</b>해 서비스 유지</td></tr>
+        <tr><th>범위 확장</th><td class="muted">조건에 맞는 상품이 없으면 빈 답이 나옴</td><td class="muted">맞는 상품이 없을 때만 복리·자유적립 → 저축은행 → 기간 순으로 확장. 사용자가 정한 기간은 유지</td></tr>
+        <tr><th>로깅 분리</th><td class="muted">Agent 흐름을 바꿀 때마다 로그 코드도 바뀜</td><td class="muted">메인 Agent는 이벤트만 발행, 로깅 서브 Agent가 구독해 저장</td></tr>
+      </tbody>
+    </table>
+    <p class="note">상황이 다른 가상 사용자 여러 명으로 대화 시나리오를 돌려 버그를 고쳤고, 자동 검증 스크립트 58개 항목을 모두 통과했습니다.</p>
+  </div>
+</section>
 
-  <section class="row">
-    <h2>기술</h2>
-    <div class="row-body">
-      <table class="ledger">
-        <tbody>
-          <tr><th>Backend</th><td>Python, FastAPI</td><td class="muted"></td></tr>
-          <tr><th>Agent</th><td>LangGraph</td><td class="muted">재계획 분기를 그래프로 표현</td></tr>
-          <tr><th>RAG</th><td>Chroma</td><td class="muted">경제지표 RAG 프로젝트의 색인 재사용</td></tr>
-          <tr><th>저장</th><td>SQLite</td><td class="muted">저축 계획, 실행 로그</td></tr>
-          <tr><th>외부 API</th><td>금감원 금융상품한눈에, 한국은행 ECOS, 카카오 로컬</td><td class="muted"></td></tr>
-          <tr><th>화면</th><td>HTML, CSS, JavaScript</td><td class="muted"></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <nav class="pager" aria-label="프로젝트 이동">
-    <a href="risk-radar.html">이전 프로젝트: Risk Radar</a>
-    <a href="news-monitoring.html">다음 프로젝트: 뉴스 복제 탐지</a>
-  </nav>
-</main>
-</div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>기술</h2></div>
+    <table class="ledger boxed stack">
+      <tbody>
+        <tr><th>Backend</th><td>Python, FastAPI</td></tr>
+        <tr><th>Agent</th><td>LangGraph</td></tr>
+        <tr><th>RAG</th><td>Chroma (경제지표 RAG 프로젝트의 색인 재사용)</td></tr>
+        <tr><th>저장</th><td>SQLite (저축 계획, 실행 로그)</td></tr>
+        <tr><th>화면</th><td>HTML, CSS, JavaScript</td></tr>
+      </tbody>
+    </table>
+    <nav class="pager" aria-label="프로젝트 이동">
+      <a href="../index.html#projects">프로젝트 목록</a>
+      <a href="risk-radar.html">주요 프로젝트: Risk Radar</a>
+    </nav>
+  </div>
+</section>
 </body>
 </html>
