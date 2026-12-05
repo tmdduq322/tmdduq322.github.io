@@ -109,7 +109,8 @@ b, strong { font-weight: 700; }
 .fix span { font-weight: 600; }
 .fix div { color: var(--sub); }
 .fix div b { color: var(--ink); }
-.job-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; margin-top: 18px; font-size: 15px; }
+.job-foot { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; margin-top: 18px; font-size: 15px; }
+.job-foot .links { flex-wrap: nowrap; justify-content: flex-end; }
 .job-foot .stack { color: var(--sub); }
 .job-foot .links { display: flex; gap: 18px; }
 
@@ -266,15 +267,14 @@ b, strong { font-weight: 700; }
 .job-foot .stack span, .others .tech span { border: 1px solid var(--rule); background: #F8F9F6; color: var(--sub); font-size: 14px; font-weight: 500; padding: 3px 10px; }
 .others .tech { margin-top: 8px; }
 .others .tech span { font-size: 13px; padding: 2px 8px; }
-.job dd, .facts-row dd, .strip dd { font-weight: 700; }
-.job .what, .others p { color: var(--ink); opacity: 0.86; }
-.job .what b, .others p b, .ways p b, .year li p b { color: var(--ink); font-weight: 700; }
 
-/* 기록 종류 구분 */
-.year .kind { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; margin-right: 8px; border: 1px solid currentColor; vertical-align: 1px; }
-.kind.k-proj    { color: #06625D; background: #DDEDEA; }
-.kind.k-edu     { color: #24477A; background: #E1E8F2; }
-.kind.k-cert    { color: #7A4E00; background: #F3E8D2; }
-.kind.k-contest { color: #5B3F8C; background: #E9E3F3; }
-.kind.k-work    { color: #8A3324; background: #F4E1DC; }
-.kind.k-act     { color: #3D4843; background: #E3E6E2; }
+/* 기록 종류 구분: 색을 채운 박스 */
+.year .kind { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; margin-right: 8px; color: #FFFFFF; border: 0; vertical-align: 1px; }
+.year .kind.k-proj    { background: #06625D; }
+.year .kind.k-edu     { background: #2B4C7E; }
+.year .kind.k-cert    { background: #9A6A12; }
+.year .kind.k-contest { background: #6A4C9C; }
+.year .kind.k-work    { background: #A23E2C; }
+.year .kind.k-act     { background: #5A6560; }
+
+@media (max-width: 860px) { .job-foot { grid-template-columns: 1fr; } .job-foot .links { justify-content: flex-start; flex-wrap: wrap; } }
