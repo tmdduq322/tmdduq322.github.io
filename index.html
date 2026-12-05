@@ -3,381 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>이승엽 | Backend Developer</title>
+<title>이승엽 | 백엔드 개발자</title>
 <meta name="description" content="데이터의 흐름을 먼저 읽는 백엔드 개발자 이승엽의 포트폴리오">
-<meta property="og:title" content="이승엽 | Backend Developer">
+<meta property="og:title" content="이승엽 | 백엔드 개발자">
 <meta property="og:description" content="데이터의 흐름을 먼저 읽는 백엔드 개발자">
 <meta property="og:image" content="assets/profile.jpg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<nav>
+<header class="topbar">
   <div class="wrap">
-    <a href="#top" class="logo">이승엽</a>
+    <a href="#top" class="name">이승엽</a>
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li class="wide"><a href="#about">소개</a></li>
+      <li class="wide"><a href="#skills">기술</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li class="wide"><a href="#career">경력</a></li>
+      <li><a href="#contact">연락처</a></li>
     </ul>
-  </div>
-</nav>
-
-<!-- ========== HERO ========== -->
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="role">Backend Developer · Java / Spring</div>
-      <h1>데이터의 흐름을 <em>먼저 읽는</em><br>백엔드 개발자, 이승엽입니다.</h1>
-      <p class="lead">데이터가 어디서 와서 어디로 가는지, 어디서 실패할 수 있는지부터 설계합니다.</p>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/tmdduq322" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="mailto:alex3223221@gmail.com">alex3223221@gmail.com</a>
-      </div>
-      <div class="facts">
-        <div><b>교육</b>SSAFY 16기 Java 백엔드</div>
-        <div><b>경력</b>굿모니터링 데이터 인턴</div>
-        <div><b>자격</b>정보처리기사 · SQLD</div>
-      </div>
-    </div>
-    <div class="photo"><img src="assets/profile.jpg" alt="이승엽 프로필 사진"></div>
   </div>
 </header>
 
-<!-- ========== ABOUT ========== -->
-<section id="about" class="soft">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">About</div>
-      <h2>이렇게 일합니다</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="num">01</div>
-        <h3>측정하고 고릅니다</h3>
-        <p>여러 유사도 지표를 비교 실험한 뒤 복제율 계산 방식을 정했습니다.</p>
-      </div>
-      <div class="about-card">
-        <div class="num">02</div>
-        <h3>자동화까지 갑니다</h3>
-        <p>로컬 스크립트를 Airflow·Docker·AWS 파이프라인으로 옮겼습니다.</p>
-      </div>
-      <div class="about-card">
-        <div class="num">03</div>
-        <h3>합의부터 합니다</h3>
-        <p>팀 프로젝트에서 인터페이스 합의서를 먼저 쓰고 역할을 나눴습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="sheet">
+<main class="wrap">
 
-<!-- ========== SKILLS ========== -->
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Skills</div>
-      <h2>기술 스택</h2>
-    </div>
-    <div class="skill-table">
-      <div class="skill-row">
-        <div class="cat">Backend</div>
-        <div class="chips">
-          <span class="chip main">Java</span>
-          <span class="chip main">Spring Boot</span>
-          <span class="chip used">Spring Security · OAuth2 · JWT</span>
-          <span class="chip used">Spring Scheduler</span>
-          <span class="chip learn">Spring Batch</span>
-          <span class="chip used">Python · FastAPI</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="cat">Database</div>
-        <div class="chips">
-          <span class="chip main">MySQL</span>
-          <span class="chip used">Oracle SQL</span>
-          <span class="chip used">SQLite</span>
-          <span class="chip used">SQLAlchemy</span>
-          <span class="chip learn">Flyway</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="cat">Data Pipeline</div>
-        <div class="chips">
-          <span class="chip main">Apache Airflow</span>
-          <span class="chip main">Pandas</span>
-          <span class="chip used">Selenium · BeautifulSoup</span>
-          <span class="chip used">scikit-learn</span>
-          <span class="chip used">KoNLPy</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="cat">AI / LLM</div>
-        <div class="chips">
-          <span class="chip used">LangGraph</span>
-          <span class="chip used">RAG · Chroma</span>
-          <span class="chip used">Gemini · GPT · Claude API</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="cat">Infra / Tools</div>
-        <div class="chips">
-          <span class="chip main">Docker · Compose</span>
-          <span class="chip used">AWS S3 · RDS</span>
-          <span class="chip main">Git · GitLab</span>
-        </div>
-      </div>
-      <div class="skill-row">
-        <div class="cat">Frontend</div>
-        <div class="chips">
-          <span class="chip used">HTML · CSS · JavaScript</span>
-          <span class="chip learn">Vue.js</span>
-          <span class="chip learn">Flutter</span>
-        </div>
+  <!-- 인사기록카드형 첫 화면 -->
+  <section class="record" id="top">
+    <div class="record-grid">
+      <div class="photo"><img src="assets/profile.jpg" alt="이승엽 증명사진"></div>
+      <div>
+        <h1>이승엽</h1>
+        <p class="title">Java·Spring 백엔드 개발자</p>
+        <p class="statement">데이터가 어디서 와서 어디로 가는지, 어디서 실패할 수 있는지부터 설계합니다.</p>
+        <dl>
+          <dt>교육</dt><dd>SSAFY 16기 Java 백엔드</dd>
+          <dt>경력</dt><dd>굿모니터링 데이터 인턴</dd>
+          <dt>학력</dt><dd>동의대 컴퓨터공학과</dd>
+          <dt>자격</dt><dd>정보처리기사, SQLD</dd>
+          <dt>메일</dt><dd><a href="mailto:alex3223221@gmail.com">alex3223221@gmail.com</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/tmdduq322" target="_blank" rel="noopener">tmdduq322</a></dd>
+        </dl>
       </div>
     </div>
-    <div class="skill-legend">
-      <span><i class="dot" style="background:var(--accent)"></i>주력</span>
-      <span><i class="dot" style="background:#fff;border:1px solid var(--line)"></i>사용 경험</span>
-      <span><i class="dot" style="background:#fff;border:1px dashed var(--text-muted)"></i>학습·적용 중</span>
-    </div>
-  </div>
-</section>
+    <hr class="double-rule">
+  </section>
 
-<!-- ========== PROJECTS ========== -->
-<section id="projects" class="soft">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Projects</div>
-      <h2>주요 프로젝트</h2>
+  <section class="row" id="about">
+    <h2>일하는 방식</h2>
+    <div class="row-body">
+      <ul class="principles">
+        <li><b>측정하고 고릅니다</b><span>여러 유사도 지표를 비교 실험한 뒤 복제율 계산 방식을 정했습니다.</span></li>
+        <li><b>자동화까지 갑니다</b><span>로컬에서 돌리던 수집 스크립트를 Airflow·Docker·AWS 파이프라인으로 옮겼습니다.</span></li>
+        <li><b>합의부터 합니다</b><span>팀 프로젝트에서 인터페이스 합의서를 먼저 쓰고 역할을 나눴습니다.</span></li>
+      </ul>
     </div>
+  </section>
 
-    <!-- 1. Risk Radar -->
-    <article class="proj">
-      <div class="proj-top">
-        <div>
-          <div class="tags"><span class="tag ssafy">SSAFY 최종 프로젝트</span><span class="tag ing">진행 중</span></div>
-          <h3>Risk Radar · 기업 신용 리스크 조기경보 시스템</h3>
-          <p class="sub">공시·재무·주가로 기업 리스크 점수를 매기고 등급 변동을 알리는 EWS</p>
-          <div class="meta"><span>2026.11 ~</span><span>2인</span><span>서비스 백엔드 · 인증 · 공시 분류</span></div>
-        </div>
-        <div class="actions">
-          <a class="btn sm" href="#" target="_blank" rel="noopener">GitHub</a><!-- TODO: 저장소 주소 -->
-          <a class="btn sm primary" href="projects/risk-radar.html">자세히</a>
-        </div>
-      </div>
-      <div class="proj-body">
-        <div>
-          <div class="block">
-            <h4>DATA FLOW</h4>
-            <div class="flow">
-              <span class="step">DART·주가 수집</span><span class="arrow">→</span>
-              <span class="step">공시 분류</span><span class="arrow">→</span>
-              <span class="step">리스크 점수</span><span class="arrow">→</span>
-              <span class="step">담당자 알림</span>
-            </div>
-          </div>
-          <div class="block">
-            <h4>STACK</h4>
-            <div class="chips">
-              <span class="chip">Spring Boot</span><span class="chip">Spring Security</span>
-              <span class="chip">Kakao OAuth · JWT</span><span class="chip">Spring Batch</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h4>내가 한 일</h4>
-          <ul class="points">
-            <li><b>공시 분류기</b> — 규칙 기반 분류, 애매한 건은 관리자 확인으로 분리</li>
-            <li><b>알림 정합성</b> — 커밋 후에만 알림 생성, DB 제약으로 중복 차단</li>
-            <li><b>인증·권한</b> — 카카오 OAuth + JWT, 관리자 API 감사 로그</li>
-          </ul>
-        </div>
-      </div>
-    </article>
-
-    <!-- 2. MoaPlan -->
-    <article class="proj">
-      <div class="proj-top">
-        <div>
-          <div class="tags"><span class="tag ssafy">SSAFY AI 코어 프로젝트</span><span class="tag done">완료</span></div>
-          <h3>모아플랜 · 예·적금 목표 플래너 Agent</h3>
-          <p class="sub">목표 금액을 말하면 금감원 공시 상품으로 저축 계획을 세워주는 LLM Agent</p>
-          <div class="meta"><span>2026.11</span><span>1인</span><span>기획 · 백엔드 · Agent · 화면</span></div>
-        </div>
-        <div class="actions">
-          <a class="btn sm" href="#" target="_blank" rel="noopener">GitHub</a><!-- TODO: 저장소 주소 -->
-          <a class="btn sm primary" href="projects/moaplan.html">자세히</a>
-        </div>
-      </div>
-      <div class="proj-body">
-        <div>
-          <div class="block">
-            <h4>DATA FLOW</h4>
-            <div class="flow">
-              <span class="step">요청 분석</span><span class="arrow">→</span>
-              <span class="step">계획</span><span class="arrow">→</span>
-              <span class="step">Tool 실행</span><span class="arrow">→</span>
-              <span class="step">판단·재계획</span><span class="arrow">→</span>
-              <span class="step">응답</span>
-            </div>
-          </div>
-          <div class="block">
-            <h4>STACK</h4>
-            <div class="chips">
-              <span class="chip">FastAPI</span><span class="chip">LangGraph</span>
-              <span class="chip">Chroma</span><span class="chip">SQLite</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h4>내가 한 일</h4>
-          <ul class="points">
-            <li><b>Tool 레지스트리</b> — 외부 API 4종의 명세와 응답 형식 통일</li>
-            <li><b>장애 대비</b> — LLM 실패 시 규칙 기반 처리로 서비스 유지</li>
-            <li><b>검증</b> — 자동 검증 스크립트 58개 항목 전체 통과</li>
-          </ul>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3. News Monitoring -->
-    <article class="proj">
-      <div class="proj-top">
-        <div>
-          <div class="tags"><span class="tag">인턴십 · 굿모니터링</span><span class="tag done">운영</span></div>
-          <h3>AI 뉴스 모니터링 & 복제 탐지 파이프라인</h3>
-          <p class="sub">24개 커뮤니티 게시글의 뉴스 복제율을 매일 계산하고 자동 리포팅</p>
-          <div class="meta"><span>2025.03 ~ 2025.08</span><span>개인 담당</span><span>수집 · 처리 · 적재 · 리포팅</span></div>
-        </div>
-        <div class="actions">
-          <a class="btn sm" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn sm primary" href="projects/news-monitoring.html">자세히</a>
-        </div>
-      </div>
-      <div class="proj-body">
-        <div>
-          <div class="block">
-            <h4>DATA FLOW</h4>
-            <div class="flow">
-              <span class="step">병렬 수집</span><span class="arrow">→</span>
-              <span class="step">전처리</span><span class="arrow">→</span>
-              <span class="step">원문 추적</span><span class="arrow">→</span>
-              <span class="step">S3 → RDS</span><span class="arrow">→</span>
-              <span class="step">리포팅</span>
-            </div>
-          </div>
-          <div class="block">
-            <h4>STACK</h4>
-            <div class="chips">
-              <span class="chip">Airflow</span><span class="chip">Docker</span>
-              <span class="chip">AWS S3 · RDS</span><span class="chip">scikit-learn</span>
-            </div>
-          </div>
-        </div>
-        <div>
-          <h4>내가 한 일</h4>
-          <ul class="points">
-            <li><b>자동화</b> — 로컬 수집 스크립트를 Airflow DAG로 전환</li>
-            <li><b>병렬 수집</b> — 24개 사이트를 2개 그룹 멀티프로세싱으로 수집</li>
-            <li><b>복제율 산출</b> — TF-IDF·코사인 유사도로 원문 대비 복제율 계산</li>
-          </ul>
-        </div>
-      </div>
-    </article>
-
-    <h3 class="group-title">그 밖의 프로젝트</h3>
-    <div class="mini-grid">
-      <div class="mini">
-        <h4>경제지표 해설 RAG 서비스</h4>
-        <div class="when">2026.11 · SSAFY AI 코어 · 1인</div>
-        <p>ECOS 지표 해설 문서를 근거·출처와 함께 답하는 RAG 챗봇. 색인은 모아플랜에서 재사용.</p>
-        <div class="chips"><span class="chip">Chroma</span><span class="chip">ECOS API</span></div>
-      </div>
-      <div class="mini">
-        <h4>스마트 빨래건조대 IoT</h4>
-        <div class="when">대학 프로젝트</div><!-- TODO: 기간 -->
-        <p>센서 데이터로 건조 상태를 판단해 앱으로 알려주는 IoT 시스템.</p>
-        <div class="chips"><span class="chip">ESP32</span><span class="chip">Raspberry Pi</span><span class="chip">Flutter</span></div>
-        <a class="more" href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener">GitHub →</a>
-      </div>
+  <section class="row" id="skills">
+    <h2>기술<small>프로젝트에서 쓴 것만</small></h2>
+    <div class="row-body">
+      <table class="ledger">
+        <thead><tr><th>분야</th><th>기술</th><th>써 본 곳</th><th class="num">수준</th></tr></thead>
+        <tbody>
+          <tr><th>Backend</th><td>Java, Spring Boot</td><td class="muted">Risk Radar, SSAFY</td><td class="num">주력</td></tr>
+          <tr><th></th><td>Spring Security, OAuth2, JWT</td><td class="muted">Risk Radar</td><td class="num">사용</td></tr>
+          <tr><th></th><td>Spring Scheduler, Spring Batch</td><td class="muted">Risk Radar</td><td class="num faint">학습 중</td></tr>
+          <tr><th></th><td>Python, FastAPI</td><td class="muted">모아플랜</td><td class="num">사용</td></tr>
+          <tr><th>Database</th><td>MySQL</td><td class="muted">뉴스 모니터링 (AWS RDS)</td><td class="num">주력</td></tr>
+          <tr><th></th><td>Oracle SQL, SQLite, SQLAlchemy</td><td class="muted">SSAFY, 모아플랜</td><td class="num">사용</td></tr>
+          <tr><th>Data</th><td>Airflow, Pandas</td><td class="muted">뉴스 모니터링</td><td class="num">주력</td></tr>
+          <tr><th></th><td>Selenium, scikit-learn, KoNLPy</td><td class="muted">뉴스 모니터링</td><td class="num">사용</td></tr>
+          <tr><th>AI</th><td>LangGraph, Chroma(RAG), LLM API</td><td class="muted">모아플랜, 경제지표 RAG</td><td class="num">사용</td></tr>
+          <tr><th>Infra</th><td>Docker, AWS S3·RDS, Git</td><td class="muted">뉴스 모니터링 외</td><td class="num">사용</td></tr>
+          <tr><th>Frontend</th><td>HTML, CSS, JavaScript</td><td class="muted">모아플랜</td><td class="num">사용</td></tr>
+          <tr><th></th><td>Vue.js</td><td class="muted">SSAFY</td><td class="num faint">학습 중</td></tr>
+        </tbody>
+      </table>
     </div>
+  </section>
 
-    <h3 class="group-title">공모전</h3>
-    <div class="mini-grid">
-      <div class="mini">
-        <h4>우리은행 앱 기능 공모전</h4>
-        <div class="when">2026.10 · 원더라이프 × WONDER 주문서</div>
-        <p>고령 고객의 요청을 AI가 주문서로 만들고, 이상 징후 시 행원이 확인하는 서비스 기획.</p>
-      </div>
-      <div class="mini">
-        <h4>현대자동차그룹 차량용 앱 공모전</h4>
-        <div class="when">2026.10 · 계속운전 · 팀</div>
-        <p>고령 운전자용 차량 앱에서 반응 체크·피로 점수로 컨디션을 판단하는 파트 담당.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="row" id="projects">
+    <h2>프로젝트</h2>
+    <div class="row-body">
 
-<!-- ========== EXPERIENCE ========== -->
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Experience</div>
-      <h2>경력 · 교육</h2>
-    </div>
-    <div>
-      <div class="tl-item">
-        <div class="period">2026.07 ~ 현재</div>
-        <div>
-          <h3>삼성 청년 SW·AI 아카데미 (SSAFY) <small>16기 · Java 백엔드</small></h3>
-          <p>Java·Spring Boot·Vue.js 학습, AI 코어 프로젝트 2회 1인 수행</p>
+      <article class="project">
+        <div class="project-head">
+          <h3><a href="projects/risk-radar.html">Risk Radar</a></h3>
+          <span class="status ing">진행 중</span>
+        </div>
+        <p class="what">공시·재무·주가로 기업 리스크 점수를 매기고, 등급이 바뀌면 여신 담당자에게 알리는 조기경보 시스템</p>
+        <dl class="facts">
+          <div><dt>기간</dt><dd>2026.11 ~</dd></div>
+          <div><dt>구분</dt><dd>SSAFY 최종 프로젝트</dd></div>
+          <div><dt>인원</dt><dd>2명</dd></div>
+          <div><dt>담당</dt><dd>서비스 백엔드, 인증, 공시 분류</dd></div>
+        </dl>
+        <ul class="did">
+          <li><b>공시 분류기</b>: 규칙으로 분류하고, 애매한 건은 관리자 확인으로 분리</li>
+          <li><b>알림 정합성</b>: 커밋 후에만 알림 생성, DB 제약으로 중복 차단</li>
+          <li><b>인증·권한</b>: 카카오 OAuth와 JWT, 관리자 API 감사 로그</li>
+        </ul>
+        <p class="stack-line"><span>기술</span>Spring Boot, Spring Security, Spring Batch, Flyway</p>
+        <div class="project-links">
+          <a href="projects/risk-radar.html">설계 자세히 보기</a>
+          <a href="#" target="_blank" rel="noopener">GitHub</a><!-- TODO: 저장소 주소 -->
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3><a href="projects/moaplan.html">모아플랜</a></h3>
+          <span class="status ok">완료</span>
+        </div>
+        <p class="what">목표 금액을 말하면 금감원 공시 상품으로 예·적금 가입 계획을 세워주는 LLM Agent</p>
+        <dl class="facts">
+          <div><dt>기간</dt><dd>2026.11</dd></div>
+          <div><dt>구분</dt><dd>SSAFY AI 코어 프로젝트</dd></div>
+          <div><dt>인원</dt><dd>1명</dd></div>
+          <div><dt>담당</dt><dd>기획부터 화면까지 전체</dd></div>
+        </dl>
+        <ul class="did">
+          <li><b>Tool 레지스트리</b>: 외부 API 4종의 명세와 응답 형식 통일</li>
+          <li><b>장애 대비</b>: LLM 호출이 실패하면 규칙 기반 처리로 서비스 유지</li>
+          <li><b>검증</b>: 자동 검증 스크립트 58개 항목 전체 통과</li>
+        </ul>
+        <p class="stack-line"><span>기술</span>FastAPI, LangGraph, Chroma, SQLite</p>
+        <div class="project-links">
+          <a href="projects/moaplan.html">설계 자세히 보기</a>
+          <a href="#" target="_blank" rel="noopener">GitHub</a><!-- TODO: 저장소 주소 -->
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3><a href="projects/news-monitoring.html">뉴스 복제 탐지 파이프라인</a></h3>
+          <span class="status ok">운영</span>
+        </div>
+        <p class="what">24개 커뮤니티 게시글이 기사를 얼마나 베꼈는지 매일 계산하고 노션으로 자동 보고</p>
+        <dl class="facts">
+          <div><dt>기간</dt><dd>2025.03 ~ 2025.08</dd></div>
+          <div><dt>구분</dt><dd>굿모니터링 인턴</dd></div>
+          <div><dt>인원</dt><dd>개인 담당</dd></div>
+          <div><dt>담당</dt><dd>수집부터 보고까지 전체</dd></div>
+        </dl>
+        <ul class="did">
+          <li><b>자동화</b>: 로컬 수집 스크립트를 Airflow DAG로 전환</li>
+          <li><b>병렬 수집</b>: 24개 사이트를 2개 그룹 멀티프로세싱으로 수집</li>
+          <li><b>복제율 산출</b>: TF-IDF와 코사인 유사도로 원문 대비 복제율 계산</li>
+        </ul>
+        <p class="stack-line"><span>기술</span>Airflow, Docker, AWS S3·RDS, scikit-learn</p>
+        <div class="project-links">
+          <a href="projects/news-monitoring.html">설계 자세히 보기</a>
+          <a href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <div class="sub-list">
+        <h3>그 밖의 프로젝트</h3>
+        <div class="sub-item">
+          <b>경제지표 해설 RAG 서비스</b><span class="when">2026.11, 1인</span>
+          <p>ECOS 지표 해설 문서를 근거와 출처를 붙여 답하는 챗봇. 이 색인을 모아플랜에서 재사용했습니다.</p>
+        </div>
+        <div class="sub-item">
+          <b><a href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener">스마트 빨래건조대 IoT</a></b><span class="when">대학 프로젝트</span><!-- TODO: 기간 -->
+          <p>센서 데이터로 건조 상태를 판단해 앱으로 알려주는 시스템. ESP32, Raspberry Pi, Flutter.</p>
         </div>
       </div>
-      <div class="tl-item">
-        <div class="period">2025.03 ~ 2025.08</div>
-        <div>
-          <h3>굿모니터링 <small>데이터 엔지니어링 인턴</small></h3>
-          <p>커뮤니티 크롤링·원문 기사 추출, 수집 파이프라인 자동화</p>
+
+      <div class="sub-list">
+        <h3>공모전</h3>
+        <div class="sub-item">
+          <b>우리은행 앱 기능 공모전</b><span class="when">2026.10</span>
+          <p>고령 고객의 요청을 AI가 주문서로 만들고, 이상 징후가 있으면 행원이 확인하는 서비스 기획</p>
         </div>
-      </div>
-      <div class="tl-item">
-        <div class="period">2020.03 ~ 2026.02</div>
-        <div>
-          <h3>동의대학교 <small>컴퓨터공학과</small></h3>
-          <p>학점 3.35</p>
+        <div class="sub-item">
+          <b>현대자동차그룹 차량용 앱 공모전</b><span class="when">2026.10, 팀</span>
+          <p>고령 운전자용 앱에서 반응 체크와 피로 점수로 운전 컨디션을 판단하는 파트 담당</p>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="sec-head" style="margin-top:48px"><h2 style="font-size:22px">자격증</h2></div>
-    <div class="cert-grid">
-      <div class="cert"><div><b>정보처리기사</b><span>한국산업인력공단</span></div><div class="date">2025.12</div></div>
-      <div class="cert"><div><b>SQLD</b><span>한국데이터산업진흥원</span></div><div class="date">2026.12</div></div>
+  <section class="row" id="career">
+    <h2>경력·교육</h2>
+    <div class="row-body">
+      <table class="ledger">
+        <tbody>
+          <tr><th>SSAFY 16기</th><td>Java 백엔드 과정, AI 코어 프로젝트 2회 1인 수행</td><td class="num muted">2026.07 ~ 현재</td></tr>
+          <tr><th>굿모니터링</th><td>데이터 엔지니어링 인턴, 크롤링·원문 추출 파이프라인</td><td class="num muted">2025.03 ~ 2025.08</td></tr>
+          <tr><th>동의대학교</th><td>컴퓨터공학과 학사, 학점 3.35</td><td class="num muted">2020.03 ~ 2026.02</td></tr>
+          <tr><th>정보처리기사</th><td>한국산업인력공단</td><td class="num muted">2025.12</td></tr>
+          <tr><th>SQLD</th><td>한국데이터산업진흥원</td><td class="num muted">2026.12</td></tr>
+        </tbody>
+      </table>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>함께 이야기 나누고 싶습니다</h2>
-    <p>금융 데이터를 안정적으로 다루는 백엔드 개발자를 목표로 합니다.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:alex3223221@gmail.com">메일 보내기</a>
-      <a class="btn" href="https://github.com/tmdduq322" target="_blank" rel="noopener">GitHub</a>
+  <section class="row" id="contact">
+    <h2>연락처</h2>
+    <div class="row-body">
+      <p class="contact-line"><a href="mailto:alex3223221@gmail.com">alex3223221@gmail.com</a></p>
+      <p style="margin-top:8px;color:var(--ink-sub)">금융 데이터를 안정적으로 다루는 백엔드 개발자를 목표로 합니다.</p>
     </div>
-    <small>© 2026 이승엽</small>
-  </div>
-</footer>
+  </section>
+
+  <p class="colophon">2026 이승엽</p>
+</main>
+</div>
 
 <script>
-  const links = document.querySelectorAll('nav ul a');
+  const links = document.querySelectorAll('.topbar ul a');
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
+  }, { rootMargin: '-35% 0px -60% 0px' });
   links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
 </script>
 </body>
