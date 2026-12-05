@@ -29,8 +29,8 @@ body {
   font-size: 17px; line-height: 1.7; color: var(--ink); background: var(--bg);
   word-break: keep-all; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
 }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--flow); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-a:hover { color: var(--flow); }
+a { color: var(--flow); text-decoration: underline; text-decoration-color: var(--flow); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { color: #075955; text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--flow); outline-offset: 3px; }
 code { overflow-wrap: anywhere; font-family: Consolas, "D2Coding", monospace; font-size: 0.86em; background: var(--flow-soft); padding: 1px 5px; border-radius: 3px; }
 b, strong { font-weight: 700; }
@@ -55,6 +55,7 @@ b, strong { font-weight: 700; }
 .topbar ul, .top ul { display: flex; gap: 24px; list-style: none; }
 .topbar ul a, .top ul a { font-size: 15px; color: var(--sub); text-decoration: none; }
 .topbar ul a:hover, .topbar ul a.active, .top ul a:hover, .top ul a.active { color: var(--ink); }
+.topbar .name:hover, .top .name:hover { color: var(--ink); }
 
 /* ---------- 메인 첫 화면 ---------- */
 .hero > .wrap { padding-top: 56px; padding-bottom: 56px; }
@@ -179,7 +180,6 @@ b, strong { font-weight: 700; }
 .pipe li::after { content: ""; position: absolute; top: 6px; left: 12px; right: 0; height: 2px; background: var(--rule); }
 .pipe li:last-child::after { display: none; }
 .pipe li.mine::before { background: var(--flow); border-color: var(--flow); }
-.pipe li.mine::after { background: var(--flow); }
 .pipe b { display: block; font-size: 16px; font-weight: 700; }
 .pipe li.mine b { color: var(--flow); }
 .pipe small { display: block; font-size: 14px; color: var(--sub); line-height: 1.5; margin-top: 2px; }
