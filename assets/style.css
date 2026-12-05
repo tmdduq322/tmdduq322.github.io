@@ -237,3 +237,15 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84em; bac
 .ex .big b { color: var(--navy); }
 @media (max-width: 860px) { .ex.three { grid-template-columns: 1fr; } }
 .pipe.tight b { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 12.5px; font-weight: 500; word-break: break-all; }
+
+/* 그림 */
+.fig { background: var(--sheet); border: 1px solid var(--rule); padding: 12px; margin: 0; }
+.fig a { display: block; text-decoration: none; }
+.fig img { width: 100%; height: auto; display: block; }
+.fig figcaption { font-size: 14px; color: var(--ink-sub); margin-top: 10px; }
+.fig-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
+.issue-list { list-style: none; counter-reset: is; display: grid; gap: 6px; margin-top: 10px; }
+.issue-list li { counter-increment: is; padding-left: 26px; position: relative; font-size: 15px; }
+.issue-list li::before { content: counter(is); position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+.sim { font-weight: 600; color: var(--navy); }
+@media (max-width: 860px) { .fig-grid { grid-template-columns: 1fr; } }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>뉴스 모니터링 자동화 파이프라인 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style.css?v=7">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     </dl>
     <div class="links">
       <a class="btn" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub 저장소</a>
-      <a class="btn" href="https://beneficial-saturday-d3f.notion.site/News_Monitoring-2d5994747fcc8114bc3bfb5cc6b28640" target="_blank" rel="noopener">노션 전체 기록</a>
+      <a class="btn" href="https://beneficial-saturday-d3f.notion.site/2ed994747fcc8052bd9affe6a37592ba" target="_blank" rel="noopener">실제 결과 보기</a>
     </div>
   </div>
 </section>
@@ -51,6 +51,16 @@
 
 <section class="sec">
   <div class="wrap">
+    <div class="sec-title"><h2>아키텍처</h2></div>
+    <figure class="fig">
+      <a href="../assets/img/news/architecture.png" target="_blank" rel="noopener"><img src="../assets/img/news/architecture.png" alt="아키텍처: EventBridge가 00:10에 EC2를 깨우고, EC2 안 Docker Compose의 Airflow 스케줄러가 웹사이트 수집, S3 적재, Gemini 분석 요청, 노션 리포팅을 순서대로 수행" loading="lazy"></a>
+      <figcaption>EventBridge가 EC2를 깨우면 Docker Compose 안의 Airflow가 수집 → 적재 → 분석 요청 → 리포팅을 순서대로 실행합니다. 그림을 누르면 크게 볼 수 있습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
     <div class="sec-title"><h2>Airflow DAG</h2><p>실제 태스크 이름 기준</p></div>
     <ol class="pipe tight">
       <li class="mine"><b>crawl_tasks</b><small>24개 사이트 그룹별 병렬 수집</small></li>
@@ -61,10 +71,20 @@
       <li class="mine"><b>gemini_summarize</b><small>상위 200건 이슈 요약</small></li>
       <li class="mine"><b>instance_stop_now</b><small>boto3로 EC2 종료</small></li>
     </ol>
+    <div class="fig-grid" style="margin-top:24px">
+      <figure class="fig">
+        <a href="../assets/img/news/airflow-runs.png" target="_blank" rel="noopener"><img src="../assets/img/news/airflow-runs.png" alt="Airflow 화면: news_copy_detection_pipeline DAG의 날짜별 태스크 실행 결과와 그래프" loading="lazy"></a>
+        <figcaption>실제 Airflow 실행 기록. 크롤링은 2개 그룹, 원문 추출은 2개 파트로 나눠 병렬 실행합니다.</figcaption>
+      </figure>
+      <figure class="fig">
+        <a href="../assets/img/news/aws-ec2.png" target="_blank" rel="noopener"><img src="../assets/img/news/aws-ec2.png" alt="AWS 콘솔: news_monitoring EC2 인스턴스 요약, 인스턴스 유형 t3.xlarge, IAM 역할 EC2_S3_Access_Role" loading="lazy"></a>
+        <figcaption>운영 중인 EC2 인스턴스. t3.xlarge에 S3 접근용 IAM 역할을 연결했습니다.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<section class="sec white">
+<section class="sec">
   <div class="wrap">
     <div class="sec-title"><h2>인프라 구성</h2></div>
     <table class="ledger boxed stack">
@@ -80,7 +100,7 @@
   </div>
 </section>
 
-<section class="sec ps">
+<section class="sec white ps">
   <div class="wrap">
     <div class="sec-title"><h2>문제 해결</h2></div>
     <table class="ledger boxed stack">
@@ -92,6 +112,37 @@
         <tr><th>원문 매칭</th><td class="muted">게시글이 어떤 기사를 베꼈는지 찾아야 함</td><td class="muted">Okt로 제목 핵심 명사 추출 → 언론사명과 조합해 네이버 뉴스 API 검색 → 기사를 문장 단위로 나눠 <b>TF-IDF 코사인 유사도</b> 비교</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>실제 결과물</h2><p>2026.01.16 ~ 02.06 운영 기록</p></div>
+    <div class="fig-grid">
+      <div>
+        <h3 style="font-size:16px;font-weight:600">복제 탐지 결과 DB <small style="color:var(--ink-faint);font-weight:400">날짜별 1개, 17일치</small></h3>
+        <table class="ledger boxed" style="margin-top:10px">
+          <thead><tr><th>게시글 제목 (2026-01-20 중)</th><th>플랫폼</th><th class="num">유사도</th></tr></thead>
+          <tbody>
+            <tr><td>중국이 러시아 제치고 '스탄5형제' 최대 파트너됐다</td><td class="muted">일간베스트</td><td class="num sim">0.980</td></tr>
+            <tr><td>연기금, 국내 주식 비중 한계에도…'삼전우·현대모비스' 더 담았다</td><td class="muted">아카라이브</td><td class="num sim">0.872</td></tr>
+            <tr><td>공안 자녀가 한국에 와서 수백차례 전투기 촬영 이후 한 말</td><td class="muted">보배드림</td><td class="num sim">0.486</td></tr>
+          </tbody>
+        </table>
+        <p class="note">유사도 0.3 이상인 게시글만 원문 기사 링크와 함께 올립니다. <a href="https://beneficial-saturday-d3f.notion.site/2ec994747fcc804788f2c9df86cf1dd5" target="_blank" rel="noopener">결과 DB 보기</a></p>
+      </div>
+      <div>
+        <h3 style="font-size:16px;font-weight:600">Gemini 이슈 요약 <small style="color:var(--ink-faint);font-weight:400">2026-01-24 예시</small></h3>
+        <ol class="issue-list">
+          <li>연예인·방송 출연자의 사회적 논란</li>
+          <li>공공기관의 부실 관리와 특혜 의혹</li>
+          <li>국가 안보와 복잡해지는 국제 관계</li>
+          <li>노동 시장 변화와 경제 정책 논의</li>
+          <li>사회 갈등과 강력 범죄</li>
+        </ol>
+        <p class="note">상위 200건을 Gemini에 넘겨 핵심 이슈 5개, 트렌드 분석, 추천 기사 5개를 매일 페이지로 만듭니다. <a href="https://beneficial-saturday-d3f.notion.site/2ed994747fcc8052bd9affe6a37592ba" target="_blank" rel="noopener">요약 페이지 보기</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
