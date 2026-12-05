@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스마트 빨래건조대 | 이승엽</title>
+<link rel="stylesheet" href="../assets/style.css?v=9">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="name">이승엽</a>
+    <ul>
+      <li><a href="../index.html#projects">프로젝트</a></li>
+      <li><a href="../index.html#contact">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="band detail">
+  <div class="wrap">
+    <a class="crumb" href="../index.html#projects">프로젝트 목록으로</a><br>
+    <span class="badge ok">완료</span>
+    <h1>스마트 빨래건조대</h1>
+    <p class="what">옷감 수분과 주변 온습도·조도를 센서로 재서, 빨래가 마르기까지 남은 시간을 AI로 예측하고 비 예보와 함께 앱으로 알려주는 IoT 시스템</p>
+    <dl class="strip">
+      <div><dt>기간</dt><dd>2025.09 ~ 2025.12</dd></div>
+      <div><dt>구분</dt><dd>학과 팀 프로젝트</dd></div>
+      <div><dt>인원</dt><dd>3명 (기여도 40%)</dd></div>
+      <div><dt>담당</dt><dd>앱, 라즈베리파이 연동, 센서 수집</dd></div>
+    </dl>
+    <div class="links">
+      <a class="btn" href="https://github.com/tmdduq322/drying_rack_app" target="_blank" rel="noopener">앱 GitHub</a>
+      <a class="btn" href="https://github.com/mancron/drying_rack" target="_blank" rel="noopener">AI GitHub (팀)</a>
+      <a class="btn" href="../assets/docs/drying-rack-report.pdf" target="_blank" rel="noopener">최종보고서 PDF</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>결과</h2></div>
+    <div class="ex three" style="margin-top:0">
+      <div><small>센서 → 앱 전송 지연</small><p class="big"><b>1초</b> 미만</p></div>
+      <div><small>앱에 표시되는 예측 시간 편차</small><p class="big"><b>20%</b> 이내</p></div>
+      <div><small>측정 항목</small><p class="big">옷감 수분 <b>4곳</b> + 온습도·조도</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>아키텍처</h2><p class="pipe-legend"><i></i>담당 기능</p></div>
+    <figure class="fig scroll">
+      <svg class="arch-svg" viewBox="0 0 1000 500" role="img" aria-labelledby="rkTitle rkDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="rkTitle">스마트 빨래건조대 아키텍처</title>
+        <desc id="rkDesc">ESP32가 센서 값을 MQTT로 라즈베리파이에 보내면, 게이트웨이가 Firebase에 저장하고 Flutter 앱이 실시간으로 표시합니다. 앱이 예측을 요청하면 라즈베리파이의 AI가 결과를 Firebase로 돌려줍니다.</desc>
+        <defs>
+          <marker id="rah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15233F"/></marker>
+        </defs>
+        <style>
+          .t { font-family: "IBM Plex Sans KR", "Malgun Gothic", sans-serif; fill: #15233F; }
+          .h { font-size: 15px; font-weight: 600; }
+          .s { font-size: 12.5px; fill: #56627A; }
+          .w { fill: #FFFFFF; }
+          .ws { fill: #D5DEEA; font-size: 12.5px; }
+          .zone { font-size: 13px; font-weight: 600; fill: #56627A; }
+          .box { fill: #FFFFFF; stroke: #B9C3D1; stroke-width: 1.2; }
+          .mine { fill: #1E4A86; }
+          .line { stroke: #15233F; stroke-width: 1.6; fill: none; }
+          .num { fill: #1E4A86; }
+          .numt { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+        </style>
+
+        <!-- IoT 노드 -->
+        <rect x="16" y="16" width="220" height="468" rx="10" fill="#F1F4F8" stroke="#B9C3D1" stroke-dasharray="6 5"/>
+        <text class="t zone" x="32" y="42">IoT 노드</text>
+        <rect class="box" x="32" y="60" width="188" height="54" rx="6"/>
+        <text class="t h" x="48" y="84">섬유 수분 × 4</text>
+        <text class="t s" x="48" y="103">SZH-TSM001, 집게로 고정</text>
+        <rect class="box" x="32" y="124" width="188" height="54" rx="6"/>
+        <text class="t h" x="48" y="148">온습도</text>
+        <text class="t s" x="48" y="167">DHT22</text>
+        <rect class="box" x="32" y="188" width="188" height="54" rx="6"/>
+        <text class="t h" x="48" y="212">조도</text>
+        <text class="t s" x="48" y="231">BH1750 (I2C)</text>
+        <path class="line" d="M126 242 V282" marker-end="url(#rah)"/>
+        <rect class="mine" x="32" y="286" width="188" height="76" rx="6"/>
+        <text class="t h w" x="48" y="314">ESP32</text>
+        <text class="t ws" x="48" y="334">센서 값 수집</text>
+        <text class="t ws" x="48" y="352">JSON으로 MQTT 발행</text>
+
+        <!-- Raspberry Pi -->
+        <rect x="262" y="16" width="330" height="468" rx="10" fill="#F1F4F8" stroke="#B9C3D1" stroke-dasharray="6 5"/>
+        <text class="t zone" x="278" y="42">Raspberry Pi 5 (엣지 서버)</text>
+        <rect class="box" x="280" y="60" width="294" height="60" rx="6"/>
+        <text class="t h" x="296" y="86">Mosquitto MQTT 브로커</text>
+        <text class="t s" x="296" y="106">drying_rack/data 토픽</text>
+        <path class="line" d="M427 120 V156" marker-end="url(#rah)"/>
+        <rect class="mine" x="280" y="160" width="294" height="76" rx="6"/>
+        <text class="t h w" x="296" y="188">게이트웨이 (rpi_mqtt.py)</text>
+        <text class="t ws" x="296" y="208">JSON 파싱 → 수신 시각 추가</text>
+        <text class="t ws" x="296" y="226">→ Firebase에 저장</text>
+        <rect class="box" x="280" y="318" width="294" height="112" rx="6"/>
+        <text class="t h" x="296" y="346">AI 예측 (raspberry.py)</text>
+        <text class="t s" x="296" y="368">최근 데이터 5개로 피처 계산</text>
+        <text class="t s" x="296" y="388">센서별 XGBoost 4개 → 규칙으로 보정</text>
+        <text class="t s" x="296" y="408">가장 늦게 마르는 시간을 결과로</text>
+
+        <!-- ESP32 -> 브로커 -->
+        <path class="line" d="M220 324 H246 V90 H276" marker-end="url(#rah)"/>
+
+        <!-- Firebase -->
+        <rect x="620" y="60" width="176" height="370" rx="10" fill="#E6EEF8" stroke="#7F9BC4"/>
+        <text class="t h" x="636" y="88">Firebase</text>
+        <text class="t s" x="636" y="106">Realtime Database</text>
+        <rect class="box" x="636" y="168" width="144" height="52" rx="6"/>
+        <text class="t h" x="650" y="191">drying-rack</text>
+        <text class="t s" x="650" y="209">센서 기록</text>
+        <rect class="box" x="636" y="258" width="144" height="52" rx="6"/>
+        <text class="t h" x="650" y="281">command</text>
+        <text class="t s" x="650" y="299">예측 요청</text>
+        <rect class="box" x="636" y="348" width="144" height="52" rx="6"/>
+        <text class="t h" x="650" y="371">result</text>
+        <text class="t s" x="650" y="389">예측 결과</text>
+
+        <!-- 게이트웨이 -> drying-rack -->
+        <path class="line" d="M574 198 H632" marker-end="url(#rah)"/>
+        <!-- command -> AI -->
+        <path class="line" d="M636 284 H604 V350 H578" marker-end="url(#rah)"/>
+        <!-- AI -> result -->
+        <path class="line" d="M574 400 H620 V374 H632" marker-end="url(#rah)"/>
+
+        <!-- 앱 -->
+        <rect class="mine" x="830" y="60" width="154" height="290" rx="6"/>
+        <text class="t h w" x="846" y="90">Flutter 앱</text>
+        <text class="t ws" x="846" y="120">실시간 센서 표시</text>
+        <text class="t ws" x="846" y="142">건조 시간 예측 요청</text>
+        <text class="t ws" x="846" y="164">비 예보 알림</text>
+        <text class="t ws" x="846" y="186">건조 기록</text>
+        <path class="line" d="M780 194 H826" marker-end="url(#rah)"/>
+        <path class="line" d="M830 284 H784" marker-end="url(#rah)"/>
+        <path class="line" d="M780 374 H808 V330 H826" marker-end="url(#rah)"/>
+
+        <!-- 외부 API -->
+        <rect class="box" x="830" y="378" width="154" height="48" rx="6"/>
+        <text class="t h" x="846" y="400">OpenWeather</text>
+        <text class="t s" x="846" y="417">강수 예보</text>
+        <rect class="box" x="830" y="436" width="154" height="48" rx="6"/>
+        <text class="t h" x="846" y="458">Kakao Local</text>
+        <text class="t s" x="846" y="475">주소 → 좌표</text>
+        <path class="line" d="M907 350 V374" marker-end="url(#rah)"/>
+
+        <!-- 번호 -->
+        <circle class="num" cx="246" cy="210" r="11"/><text class="t numt" x="242.5" y="214">1</text>
+        <circle class="num" cx="603" cy="198" r="11"/><text class="t numt" x="599.5" y="202">2</text>
+        <circle class="num" cx="805" cy="194" r="11"/><text class="t numt" x="801.5" y="198">3</text>
+        <circle class="num" cx="807" cy="284" r="11"/><text class="t numt" x="803.5" y="288">4</text>
+        <circle class="num" cx="604" cy="318" r="11"/><text class="t numt" x="600.5" y="322">5</text>
+        <circle class="num" cx="808" cy="352" r="11"/><text class="t numt" x="804.5" y="356">6</text>
+      </svg>
+      <figcaption><b>1</b> 센서 값 발행 → <b>2</b> 저장 → <b>3</b> 앱에 실시간 표시 → <b>4</b> 예측 요청 → <b>5</b> 라즈베리파이가 요청 감지 → <b>6</b> 결과를 앱으로. 앱과 라즈베리파이는 직접 연결하지 않고 Firebase 경로를 통해서만 주고받습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>데이터와 예측</h2></div>
+    <div class="fig-grid">
+      <div>
+        <table class="ledger boxed stack">
+          <thead><tr><th>단계</th><th>방법</th></tr></thead>
+          <tbody>
+            <tr><th>세션 나누기</th><td class="muted">데이터 간격이 2시간 넘게 벌어지면 새 건조 세션으로 구분</td></tr>
+            <tr><th>피처</th><td class="muted">현재 수분, 직전 대비 변화량, 최근 3개 평균, 최근 5개 분산, 경과 시간, 초기 수분, 온습도, 조도</td></tr>
+            <tr><th>모델</th><td class="muted">수분 센서마다 XGBoost 회귀 모델을 따로 학습해 하나의 번들 파일로 저장</td></tr>
+            <tr><th>보정</th><td class="muted">수분 2% 미만이고 더 내려가지 않으면 건조 완료로 처리하는 등 상식 규칙 적용</td></tr>
+            <tr><th>결과</th><td class="muted">센서 4개 중 가장 늦게 마르는 시간을 대표값으로</td></tr>
+          </tbody>
+        </table>
+        <p class="note">모델 학습은 팀장이, 저는 데이터 측정과 예측 결과 검수, 앱 연동을 맡았습니다.</p>
+        <figure class="fig" style="margin-top:16px">
+          <a href="../assets/img/rack/heatmap.png" target="_blank" rel="noopener"><img src="../assets/img/rack/heatmap.png" alt="건조 시간과 주요 특징 간 상관관계 히트맵. 옷감 습도와 습도 추세가 건조 시간과 0.90, 주변 습도가 0.64의 상관을 보임" loading="lazy"></a>
+          <figcaption>건조 시간과 피처 간 상관관계. 옷감 수분과 수분 추세가 0.90, 주변 습도가 0.64로 가장 큰 영향을 줍니다.</figcaption>
+        </figure>
+      </div>
+      <figure class="fig">
+        <video src="../assets/img/rack/measure.mp4" poster="../assets/img/rack/measure-poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;display:block"></video>
+        <figcaption>라즈베리파이에서 센서 값을 받아 Firebase에 저장하는 모습</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec ps">
+  <div class="wrap">
+    <div class="sec-title"><h2>문제 해결</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>주제</th><th>문제</th><th>해결과 효과</th></tr></thead>
+      <tbody>
+        <tr><th>기기 간 데이터 연동</th><td class="muted">ESP32와 라즈베리파이 사이 데이터 타입 불일치와 패킷 손실로 서버가 멈추거나 잘못된 값이 DB에 들어감</td><td class="muted">라즈베리파이에 Mosquitto 브로커를 직접 구축하고, 수신 데이터를 검증해 Firebase로 넘기는 게이트웨이 작성. <b>전송 지연 1초 미만</b>, 유실 없이 처리</td></tr>
+        <tr><th>학교 보안 Wi-Fi</th><td class="muted">아이디·비밀번호를 모두 요구하는 WPA2-Enterprise 환경에 ESP32가 접속하지 못함</td><td class="muted">Enterprise 인증 라이브러리로 PEAP 인증을 시도했지만 방화벽 제약이 남아, 일정을 고려해 <b>가정용 네트워크로 수집 환경을 전환</b></td></tr>
+        <tr><th>예측값 급변</th><td class="muted">센서 노이즈 때문에 앱의 남은 건조 시간이 수시로 크게 바뀜</td><td class="muted">이동 평균으로 튀는 값을 거르고 데이터 3개 이상이 모인 뒤 계산, 비정상 결과는 이전 값 유지. <b>편차 20% 이내</b>로 안정화</td></tr>
+        <tr><th>기록 정렬</th><td class="muted">Firebase Realtime Database는 키 순서로 시간 순서를 보장하지 않음</td><td class="muted">앱에서 받아온 뒤 timestamp 기준으로 최신순 정렬</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="wrap">
+    <div class="sec-title"><h2>한계와 개선 방향</h2></div>
+    <table class="ledger boxed stack">
+      <thead><tr><th>한계</th><th>원인</th><th>개선 방향</th></tr></thead>
+      <tbody>
+        <tr><th>수분 측정 정밀도</th><td class="muted">토양 수분 센서를 옷감에 써서, 0%여도 실제로는 덜 마른 경우가 있음</td><td class="muted">섬유 전용·비접촉 센서, 임계값 보정</td></tr>
+        <tr><th>조도 센서 1개만 적용</th><td class="muted">같은 모델 2개의 I2C 주소 충돌을 해결하지 못함</td><td class="muted">I2C 멀티플렉서나 주소 변경 가능한 센서</td></tr>
+        <tr><th>두꺼운 옷 예측 오차</th><td class="muted">원단 두께·재질 피처가 학습에 없음</td><td class="muted">사용자 입력으로 원단 정보를 추가 학습</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-title"><h2>기술</h2></div>
+    <table class="ledger boxed stack">
+      <tbody>
+        <tr><th>하드웨어</th><td>ESP32, Raspberry Pi 5, DHT22, BH1750, SZH-TSM001</td></tr>
+        <tr><th>통신·저장</th><td>MQTT (Mosquitto), Firebase Realtime Database</td></tr>
+        <tr><th>서버</th><td>Python (paho-mqtt, firebase-admin)</td></tr>
+        <tr><th>AI</th><td>XGBoost, scikit-learn, Pandas</td></tr>
+        <tr><th>앱</th><td>Flutter (Android), Provider, OpenWeather API, Kakao Local API</td></tr>
+      </tbody>
+    </table>
+    <nav class="pager" aria-label="프로젝트 이동">
+      <a href="news-monitoring.html">이전: 뉴스 모니터링 파이프라인</a>
+      <a href="../index.html#projects">프로젝트 목록</a>
+    </nav>
+  </div>
+</section>
+</body>
+</html>
