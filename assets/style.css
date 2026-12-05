@@ -278,3 +278,9 @@ b, strong { font-weight: 700; }
 .year .kind.k-act     { background: #5A6560; }
 
 @media (max-width: 860px) { .job-foot { grid-template-columns: 1fr; } .job-foot .links { justify-content: flex-start; flex-wrap: wrap; } }
+
+/* 기술: 백엔드 중심과 함께 다뤄 본 기술 구분 */
+.skill-sep { font-size: 14px; font-weight: 700; color: var(--sub); padding: 28px 0 8px; border-top: 1px solid var(--rule); }
+.skill.dim .name { font-weight: 500; }
+.skill.dim .lv i { background: var(--rule); }
+.skill.dim .lv.l3 i, .skill.dim .lv.l2 i:nth-child(-n+2), .skill.dim .lv.l1 i:first-child { background: var(--faint); }

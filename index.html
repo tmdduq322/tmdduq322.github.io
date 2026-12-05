@@ -8,7 +8,7 @@
 <meta property="og:title" content="이승엽 | 백엔드 개발자">
 <meta property="og:description" content="데이터의 흐름을 먼저 읽는 백엔드 개발자">
 <meta property="og:image" content="assets/profile.jpg">
-<link rel="stylesheet" href="assets/style.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=25">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 <section class="stage" id="about">
   <div class="wrap">
     <span class="node" aria-hidden="true">1</span>
-    <p class="stage-label">입력</p>
+    <p class="stage-label">요청</p>
     <div class="sec-title"><h2>일하는 방식</h2></div>
     <div class="ways">
       <div><em>측정</em><b>비교해 보고 고릅니다</b><p>Mecab과 Okt, Jaccard와 TF-IDF를 비교해 데이터에 맞는 도구를 골랐습니다.</p></div>
@@ -113,7 +113,7 @@
       </div>
       <div>
         <h3><a href="projects/news-monitoring.html">뉴스 모니터링 자동화 파이프라인</a></h3>
-        <p class="what">24개 커뮤니티 게시글의 기사 복제율을 매일 계산해 노션에 보고하고, 끝나면 서버가 스스로 꺼지는 클라우드 파이프라인</p>
+        <p class="what">24개 커뮤니티 게시글의 기사 복제율을 매일 계산해 노션에 보고하는 배치 서비스. 정해진 시간에 서버가 스스로 켜지고, 작업이 끝나면 스스로 꺼지도록 운영</p>
         <ol class="pipe" style="margin-top:22px">
           <li class="mine"><b>서버 기동</b><small>EventBridge가 EC2 시작</small></li>
           <li class="mine"><b>병렬 수집</b><small>24곳 태스크 그룹 수집</small></li>
@@ -124,9 +124,10 @@
         </ol>
         <h4>문제 해결</h4>
         <ul class="fix">
-          <li><span>수작업 실행</span><div>수십 개 스크립트를 Airflow DAG로 묶고 EC2에서 매일 자동 실행</div></li>
-          <li><span>메모리 부족</span><div>t3.medium OOM을 사양 상향과 스왑으로 해결, 처리 시간 <b>8시간 → 4시간</b></div></li>
-          <li><span>클라우드 비용</span><div>작업이 끝나면 인스턴스가 스스로 꺼지게 해 <b>월 약 25달러 절감</b> 예상</div></li>
+          <li><span>작업 자동화</span><div>수십 개 스크립트를 Airflow DAG로 묶어 매일 00:10 자동 실행, 실패한 단계만 재실행</div></li>
+          <li><span>장애 대응</span><div>Selenium 구동 중 메모리 부족으로 서버가 멈추는 문제를 사양 상향과 스왑으로 해결, 처리 시간 <b>8시간 → 4시간</b></div></li>
+          <li><span>비용 제어</span><div>작업이 끝나면 boto3로 인스턴스가 스스로 종료, <b>월 약 25달러 절감</b> 예상</div></li>
+          <li><span>보안</span><div>AWS 키와 노션 토큰을 코드에서 분리해 .env로 주입</div></li>
         </ul>
         <div class="job-foot">
           <span class="stack"><span>Airflow</span><span>Docker</span><span>AWS EC2·S3</span><span>EventBridge</span><span>scikit-learn</span></span>
@@ -152,7 +153,7 @@
 <section class="stage" id="skills">
   <div class="wrap">
     <span class="node" aria-hidden="true">3</span>
-    <p class="stage-label">적재</p>
+    <p class="stage-label">저장</p>
     <div class="sec-title"><h2>기술</h2></div>
     <div class="skills">
       <div class="skill"><span class="cat">Backend</span><span class="name">Java, Spring Boot</span><span><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></span><span class="where">Risk Radar, SSAFY</span></div>
@@ -160,11 +161,12 @@
       <div class="skill"><span class="cat">Backend</span><span class="name">Spring Scheduler, Spring Batch</span><span><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></span><span class="where">Risk Radar</span></div>
       <div class="skill"><span class="cat">Database</span><span class="name">MySQL</span><span><span class="lv l3"><i></i><i></i><i></i></span><span class="lv-text">주력</span></span><span class="where">뉴스 모니터링</span></div>
       <div class="skill"><span class="cat">Database</span><span class="name">Oracle SQL, SQLite</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">SSAFY, 모아플랜</span></div>
-      <div class="skill"><span class="cat">Data</span><span class="name">Airflow, Pandas</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">뉴스 모니터링, 인턴십</span></div>
-      <div class="skill"><span class="cat">Data</span><span class="name">Selenium, scikit-learn, KoNLPy</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">뉴스 모니터링, 인턴십</span></div>
       <div class="skill"><span class="cat">Infra</span><span class="name">Docker, AWS EC2·S3·EventBridge, Git</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">뉴스 모니터링, 인턴십</span></div>
-      <div class="skill"><span class="cat">AI</span><span class="name">Python, FastAPI, LangGraph, Chroma</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">모아플랜</span></div>
-      <div class="skill"><span class="cat">Frontend</span><span class="name">HTML, CSS, JavaScript, Vue.js</span><span><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></span><span class="where">SSAFY</span></div>
+      <p class="skill-sep">함께 다뤄 본 기술</p>
+      <div class="skill dim"><span class="cat">Data</span><span class="name">Airflow, Pandas</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">뉴스 모니터링, 인턴십</span></div>
+      <div class="skill dim"><span class="cat">Data</span><span class="name">Selenium, scikit-learn, KoNLPy</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">뉴스 모니터링, 인턴십</span></div>
+      <div class="skill dim"><span class="cat">AI</span><span class="name">Python, FastAPI, LangGraph, Chroma</span><span><span class="lv l2"><i></i><i></i><i></i></span><span class="lv-text">사용</span></span><span class="where">모아플랜</span></div>
+      <div class="skill dim"><span class="cat">Frontend</span><span class="name">HTML, CSS, JavaScript, Vue.js</span><span><span class="lv l1"><i></i><i></i><i></i></span><span class="lv-text">학습 중</span></span><span class="where">SSAFY</span></div>
     </div>
   </div>
 </section>
@@ -183,7 +185,7 @@
     </ul></div>
     <div class="year"><b>2025</b><ul>
       <li><span class="when">2025.12</span><div><span class="kind k-cert">자격</span>정보처리기사 취득</div></li>
-      <li><span class="when">2025.10 ~ 2026.01</span><div><span class="kind k-proj">프로젝트</span><a href="projects/news-monitoring.html">뉴스 모니터링 자동화 파이프라인</a><p>인턴십에서 다룬 문제를 개인 프로젝트로 확장, Airflow·EC2로 완전 자동화</p></div></li>
+      <li><span class="when">2025.10 ~ 2026.01</span><div><span class="kind k-proj">프로젝트</span><a href="projects/news-monitoring.html">뉴스 모니터링 자동화 파이프라인</a><p>인턴십에서 다룬 문제를 개인 프로젝트로 확장, 스케줄링·장애 대응·비용 제어까지 직접 운영</p></div></li>
       <li><span class="when">2025.09 ~ 2025.12</span><div><span class="kind k-proj">프로젝트</span><a href="projects/drying-rack.html">스마트 빨래건조대</a><p>IoT 팀 프로젝트(3인), 앱·라즈베리파이 연동·센서 수집</p></div></li>
       <li><span class="when">2025.03 ~ 2025.08</span><div><span class="kind k-work">경력</span><a href="projects/goodmonitoring.html">굿모니터링</a> 데이터 엔지니어링 인턴<p>커뮤니티 크롤러 설계(월 5만 건 이상), 형태소 분석기·유사도 모델 비교 선정, 노이즈 80% 이상 제거</p></div></li>
     </ul></div>
@@ -199,7 +201,7 @@
 <section class="out" id="contact">
   <div class="wrap">
     <i class="end" aria-hidden="true"></i>
-    <p class="stage-label">출력</p>
+    <p class="stage-label">응답</p>
     <h2>데이터를 안정적으로 다루는<br>백엔드 개발자</h2>
     <a class="mail" href="mailto:alex3223221@gmail.com">alex3223221@gmail.com</a>
     <p class="links"><a class="btn fill" href="mailto:alex3223221@gmail.com">메일 보내기</a><a class="btn" href="https://github.com/tmdduq322" target="_blank" rel="noopener">GitHub</a></p>

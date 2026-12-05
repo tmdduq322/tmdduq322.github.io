@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>뉴스 모니터링 자동화 파이프라인 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css?v=24">
+<link rel="stylesheet" href="../assets/style.css?v=25">
 </head>
 <body>
 
@@ -210,13 +210,13 @@
 
 <section class="sec white ps">
   <div class="wrap">
-    <div class="sec-title"><h2>문제 해결</h2></div>
+    <div class="sec-title"><h2>운영 문제 해결</h2></div>
     <table class="ledger boxed stack">
       <thead><tr><th>주제</th><th>문제</th><th>해결과 효과</th></tr></thead>
       <tbody>
-        <tr><th>수작업 실행</th><td class="muted">수십 개 크롤링 스크립트를 로컬에서 직접 돌려야 했고, 의존성 관리가 어렵고 과부하로 데이터 유실 위험이 큼</td><td class="muted">전 과정을 Airflow DAG로 코드화하고, 멀티프로세싱 대신 사이트 부하를 고려한 <b>태스크 그룹 병렬 실행</b>으로 전환. Docker로 EC2에 이식</td></tr>
-        <tr><th>메모리 부족</th><td class="muted">t3.medium에서 Selenium 구동 중 OOM으로 시스템 정지, 여유 메모리 약 400MB</td><td class="muted">t3.xlarge로 상향, 불필요한 컨테이너 정리, 스왑 4GB 확보. 여유 메모리 약 6GB가 되어 태스크 그룹화를 다시 적용, <b>8시간 → 4시간</b></td></tr>
-        <tr><th>비용</th><td class="muted">고사양 인스턴스를 오래 켜 두면 비용이 커지고, 예상 종료 시각으로 끄면 작업 후에도 켜져 있는 시간이 생김</td><td class="muted">마지막 태스크에서 <b>boto3로 인스턴스를 즉시 종료</b>. 하루 약 3시간 절약 기준 월 24.96 USD 절감 예상</td></tr>
+        <tr><th>작업 자동화</th><td class="muted">수십 개 크롤링 스크립트를 로컬에서 직접 돌려야 했고, 의존성 관리가 어렵고 과부하로 데이터 유실 위험이 큼</td><td class="muted">전 과정을 Airflow DAG로 코드화하고, 멀티프로세싱 대신 사이트 부하를 고려한 <b>태스크 그룹 병렬 실행</b>으로 전환. Docker로 EC2에 이식</td></tr>
+        <tr><th>장애 대응</th><td class="muted">t3.medium에서 Selenium 구동 중 OOM으로 시스템 정지, 여유 메모리 약 400MB</td><td class="muted">t3.xlarge로 상향, 불필요한 컨테이너 정리, 스왑 4GB 확보. 여유 메모리 약 6GB가 되어 태스크 그룹화를 다시 적용, <b>8시간 → 4시간</b></td></tr>
+        <tr><th>비용 제어</th><td class="muted">고사양 인스턴스를 오래 켜 두면 비용이 커지고, 예상 종료 시각으로 끄면 작업 후에도 켜져 있는 시간이 생김</td><td class="muted">마지막 태스크에서 <b>boto3로 인스턴스를 즉시 종료</b>. 하루 약 3시간 절약 기준 월 24.96 USD 절감 예상</td></tr>
         <tr><th>원문 매칭</th><td class="muted">게시글이 어떤 기사를 베꼈는지 찾아야 함</td><td class="muted">Okt로 제목 핵심 명사 추출 → 언론사명과 조합해 네이버 뉴스 API 검색 → 기사를 문장 단위로 나눠 <b>TF-IDF 코사인 유사도</b> 비교</td></tr>
       </tbody>
     </table>
