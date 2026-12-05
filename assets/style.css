@@ -280,3 +280,8 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84em; bac
   .tl-year { grid-template-columns: 1fr; }
   .tl-item { grid-template-columns: 1fr; gap: 2px; padding-left: 20px; }
 }
+
+/* 저장소 주소 */
+.repo { margin-top: 28px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--navy-deep); color: #fff; padding: 18px 22px; }
+.repo span { font-size: 13px; font-weight: 600; color: #B7C3D6; }
+.repo a { color: #fff; font-family: "IBM Plex Mono", Consolas, monospace; font-size: 15px; word-break: break-all; text-decoration-color: rgba(255,255,255,0.5); }
