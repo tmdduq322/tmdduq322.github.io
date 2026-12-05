@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>스마트 빨래건조대 | 이승엽</title>
-<link rel="stylesheet" href="../assets/style.css?v=11">
+<link rel="stylesheet" href="../assets/style.css?v=20">
 </head>
 <body>
 
@@ -57,24 +57,24 @@
         <title id="rkTitle">스마트 빨래건조대 아키텍처</title>
         <desc id="rkDesc">ESP32가 센서 값을 MQTT로 라즈베리파이에 보내면, 게이트웨이가 Firebase에 저장하고 Flutter 앱이 실시간으로 표시합니다. 앱이 예측을 요청하면 라즈베리파이의 AI가 결과를 Firebase로 돌려줍니다.</desc>
         <defs>
-          <marker id="rah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15233F"/></marker>
+          <marker id="rah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17201C"/></marker>
         </defs>
         <style>
-          .t { font-family: "IBM Plex Sans KR", "Malgun Gothic", sans-serif; fill: #15233F; }
+          .t { font-family: "Pretendard", "Malgun Gothic", sans-serif; fill: #17201C; }
           .h { font-size: 15px; font-weight: 600; }
-          .s { font-size: 12.5px; fill: #56627A; }
+          .s { font-size: 12.5px; fill: #5E6A64; }
           .w { fill: #FFFFFF; }
-          .ws { fill: #D5DEEA; font-size: 12.5px; }
-          .zone { font-size: 13px; font-weight: 600; fill: #56627A; }
-          .box { fill: #FFFFFF; stroke: #B9C3D1; stroke-width: 1.2; }
-          .mine { fill: #1E4A86; }
-          .line { stroke: #15233F; stroke-width: 1.6; fill: none; }
-          .num { fill: #1E4A86; }
+          .ws { fill: #CDE7E4; font-size: 12.5px; }
+          .zone { font-size: 13px; font-weight: 600; fill: #5E6A64; }
+          .box { fill: #FFFFFF; stroke: #C3CBC4; stroke-width: 1.2; }
+          .mine { fill: #0B7A75; }
+          .line { stroke: #17201C; stroke-width: 1.6; fill: none; }
+          .num { fill: #0B7A75; }
           .numt { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
         </style>
 
         <!-- IoT 노드 -->
-        <rect x="16" y="16" width="220" height="468" rx="10" fill="#F1F4F8" stroke="#B9C3D1" stroke-dasharray="6 5"/>
+        <rect x="16" y="16" width="220" height="468" rx="10" fill="#EFF1EC" stroke="#C3CBC4" stroke-dasharray="6 5"/>
         <text class="t zone" x="32" y="42">IoT 노드</text>
         <rect class="box" x="32" y="60" width="188" height="54" rx="6"/>
         <text class="t h" x="48" y="84">섬유 수분 × 4</text>
@@ -92,7 +92,7 @@
         <text class="t ws" x="48" y="352">JSON으로 MQTT 발행</text>
 
         <!-- Raspberry Pi -->
-        <rect x="262" y="16" width="330" height="468" rx="10" fill="#F1F4F8" stroke="#B9C3D1" stroke-dasharray="6 5"/>
+        <rect x="262" y="16" width="330" height="468" rx="10" fill="#EFF1EC" stroke="#C3CBC4" stroke-dasharray="6 5"/>
         <text class="t zone" x="278" y="42">Raspberry Pi 5 (엣지 서버)</text>
         <rect class="box" x="280" y="60" width="294" height="60" rx="6"/>
         <text class="t h" x="296" y="86">Mosquitto MQTT 브로커</text>
@@ -112,7 +112,7 @@
         <path class="line" d="M220 324 H246 V90 H276" marker-end="url(#rah)"/>
 
         <!-- Firebase -->
-        <rect x="620" y="60" width="176" height="370" rx="10" fill="#E6EEF8" stroke="#7F9BC4"/>
+        <rect x="620" y="60" width="176" height="370" rx="10" fill="#D6E9E6" stroke="#7FB5B1"/>
         <text class="t h" x="636" y="88">Firebase</text>
         <text class="t s" x="636" y="106">Realtime Database</text>
         <rect class="box" x="636" y="168" width="144" height="52" rx="6"/>
