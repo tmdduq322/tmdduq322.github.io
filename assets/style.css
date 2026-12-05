@@ -249,3 +249,9 @@ code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84em; bac
 .issue-list li::before { content: counter(is); position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
 .sim { font-weight: 600; color: var(--navy); }
 @media (max-width: 860px) { .fig-grid { grid-template-columns: 1fr; } }
+.arch-svg { width: 100%; height: auto; display: block; }
+.fig figcaption b { color: var(--navy); }
+@media (max-width: 860px) {
+  .fig.scroll { overflow-x: auto; }
+  .fig.scroll .arch-svg { min-width: 760px; }
+}
