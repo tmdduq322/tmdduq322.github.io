@@ -34,8 +34,11 @@ body {
   font-size: 16px; line-height: 1.7; color: var(--ink); background: var(--paper);
   word-break: keep-all; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
 }
-a { color: var(--navy); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(30,74,134,0.45); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--navy); text-decoration-thickness: 2px; }
+/* 버튼·메뉴·제목 링크는 밑줄 없이 */
+.btn, .btn:hover, .topbar a, .topbar a:hover, .panel h3 a, .pipe a { text-decoration: none; }
+.panel h3 a:hover { color: var(--navy); }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 2px; }
 code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.84em; background: var(--sky); padding: 1px 5px; border-radius: 3px; color: var(--ink); }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
