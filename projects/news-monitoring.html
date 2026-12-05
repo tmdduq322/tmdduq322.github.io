@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>뉴스 모니터링 파이프라인 | 이승엽</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../index.html" class="logo">이승엽</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="detail-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">← 프로젝트 목록</a>
+    <div class="tags"><span class="tag">인턴십 · 굿모니터링</span><span class="tag done">운영</span></div>
+    <h1>AI 뉴스 모니터링 &<br>복제 탐지 파이프라인</h1>
+    <p class="sub">국내 24개 커뮤니티 게시글을 매일 수집해 언론사 기사를 얼마나 베꼈는지(복제율) 계산하고, 결과와 AI 트렌드 요약을 노션으로 자동 리포팅합니다.</p>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/tmdduq322/news_monitoring_project" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <dl class="summary">
+      <div><dt>기간</dt><dd>2025.03 ~ 2025.08</dd></div>
+      <div><dt>소속</dt><dd>굿모니터링 인턴</dd></div>
+      <div><dt>역할</dt><dd>수집 · 처리 · 적재 · 리포팅</dd></div>
+      <div><dt>규모</dt><dd>커뮤니티 24곳 · 매일 실행</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="d-sec">
+  <div class="wrap">
+    <h2><span class="n">01</span>아키텍처</h2>
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-box"><b>로컬 워커</b><span>Airflow · Docker · Selenium</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>AWS S3 (Data Lake)</b><span>Raw · 가공 · 추출 결과를 단계별 저장</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>AWS RDS (MySQL)</b><span>최종 분석 결과 · 메타데이터</span></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box"><b>Notion · Gemini</b><span>날짜별 리포트 · 트렌드 요약</span></div>
+      </div>
+    </div>
+    <p class="arch-legend" style="margin-top:20px"><b>Airflow DAG</b></p>
+    <div class="flow" style="margin-top:8px">
+      <span class="step">병렬 수집</span><span class="arrow">→</span>
+      <span class="step">날짜별 병합</span><span class="arrow">→</span>
+      <span class="step">전처리</span><span class="arrow">→</span>
+      <span class="step">원문 추적 · 복제율</span><span class="arrow">→</span>
+      <span class="step">S3 → RDS 적재</span><span class="arrow">→</span>
+      <span class="step">Notion 리포트</span><span class="arrow">→</span>
+      <span class="step">Gemini 요약</span>
+    </div>
+  </div>
+</section>
+
+<section class="d-sec">
+  <div class="wrap">
+    <h2><span class="n">02</span>핵심 구현</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>수작업 스크립트 → 자동화 파이프라인</h3>
+        <dl>
+          <dt>문제</dt><dd>수집·가공·업로드를 로컬에서 하나씩 돌려야 했고, 중간에 실패하면 어디서 멈췄는지 알기 어려웠습니다.</dd>
+          <dt>해결</dt><dd>각 단계를 Airflow Task로 나눠 DAG로 묶고 Docker Compose로 환경을 고정했습니다.</dd>
+          <dt>효과</dt><dd>Graph View에서 단계별 성공·실패를 확인하고 실패한 Task만 다시 실행할 수 있습니다.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>24개 사이트 병렬 수집</h3>
+        <dl>
+          <dt>설계</dt><dd>사이트별 크롤러를 모듈로 분리하고, 트래픽 규모에 따라 2개 그룹으로 나눠 멀티프로세싱으로 수집했습니다.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>복제율 계산 방식 고르기</h3>
+        <dl>
+          <dt>과정</dt><dd>여러 유사도 지표를 비교 실험한 뒤, 게시글 본문과 원문 기사를 비교하는 방식으로 <b>TF-IDF + 코사인 유사도</b>를 택했습니다.</dd>
+          <dt>흐름</dt><dd>네이버 뉴스 API로 원문 후보 검색 → KoNLPy(Okt)로 형태소 분석 → 유사도로 복제율 산출</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>단계별 저장으로 재처리 가능하게</h3>
+        <dl>
+          <dt>설계</dt><dd>Raw·가공·추출 결과를 S3에 단계마다 남기고, 최종 결과만 RDS에 적재했습니다.</dd>
+          <dt>효과</dt><dd>분석 로직을 바꿔도 다시 크롤링하지 않고 저장된 Raw로 재처리할 수 있습니다.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>리포팅 자동화</h3>
+        <dl>
+          <dt>설계</dt><dd>Notion API로 날짜별 데이터베이스를 만들어 결과를 올리고, Gemini가 당일 핵심 이슈 요약을 페이지 상단에 넣습니다.</dd>
+        </dl>
+      </div>
+      <!-- TODO: 컨테이너 안 Chrome/Chromium 설치 문제를 겪었다면 트러블슈팅 카드로 추가 -->
+    </div>
+  </div>
+</section>
+
+<section class="d-sec">
+  <div class="wrap">
+    <h2><span class="n">03</span>기술 스택</h2>
+    <table class="stack-table">
+      <tr><th>Orchestration</th><td>Apache Airflow 2.x</td></tr>
+      <tr><th>Crawling</th><td>Selenium (Headless), Requests, BeautifulSoup</td></tr>
+      <tr><th>Processing</th><td>Pandas, S3FS, SQLAlchemy</td></tr>
+      <tr><th>NLP</th><td>scikit-learn (TF-IDF), KoNLPy (Okt)</td></tr>
+      <tr><th>Infra</th><td>Docker, Docker Compose, AWS S3, AWS RDS (MySQL)</td></tr>
+      <tr><th>Reporting</th><td>Notion API, Gemini API</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="wrap next-nav">
+  <a class="btn" href="moaplan.html">← 이전: 모아플랜</a>
+  <a class="btn" href="../index.html#projects">목록으로 →</a>
+</div>
+
+</body>
+</html>
