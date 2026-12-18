@@ -67,12 +67,12 @@
 
     <article class="job">
       <div>
-        <p class="state">진행 중</p>
+        <p class="state">마무리 중</p>
         <dl>
-          <div><dt>기간</dt><dd>2026.11 ~</dd></div>
+          <div><dt>기간</dt><dd>2026.11 ~ 2026.12</dd></div>
           <div><dt>구분</dt><dd>SSAFY 최종 프로젝트</dd></div>
           <div><dt>인원</dt><dd>2명</dd></div>
-          <div><dt>담당</dt><dd>서비스 백엔드</dd></div>
+          <div><dt>담당</dt><dd>서비스 백엔드·화면</dd></div>
         </dl>
       </div>
       <div>
@@ -88,11 +88,12 @@
         <h4>문제 해결</h4>
         <ul class="fix">
           <li><span>오분류</span><div>애매한 공시는 자동 처리하지 않고 관리자 확인으로 분리</div></li>
-          <li><span>중복 알림</span><div>커밋 이후에만 알림 생성, DB 유니크 제약으로 중복 차단</div></li>
-          <li><span>권한 관리</span><div>카카오 OAuth와 JWT 로그인, 관리자 API 호출 감사 로그</div></li>
+          <li><span>알림 정합성</span><div>커밋 뒤에만 발행, 공시마다 유니크 키로 중복 차단</div></li>
+          <li><span>동시 실행</span><div>분류는 MySQL 네임드 락으로 한 번에 하나만 실행</div></li>
+          <li><span>성능 측정</span><div>API 14개 부하 측정, 느린 쿼리 963ms → 1.3ms</div></li>
         </ul>
         <div class="job-foot">
-          <span class="stack"><span>Spring Boot</span><span>Spring Security</span><span>Spring Batch</span><span>Flyway</span></span>
+          <span class="stack"><span>Spring Boot</span><span>Spring Security</span><span>MyBatis</span><span>MySQL</span><span>Vue 3</span></span>
           <span class="links">
             <a class="btn" href="https://github.com/shinhoonkyoglong/Risk_radar" target="_blank" rel="noopener">GitHub</a>
             <a class="btn fill" href="projects/risk-radar.html">자세히</a>
@@ -178,7 +179,7 @@
     <div class="sec-title"><h2>걸어온 길</h2></div>
     <div class="year"><b>2026</b><ul>
       <li><span class="when">2026.12</span><div><span class="kind k-cert">자격</span>SQLD 취득</div></li>
-      <li><span class="when">2026.11 ~</span><div><span class="kind k-proj">프로젝트</span><a href="projects/risk-radar.html">Risk Radar</a>, <a href="projects/moaplan.html">모아플랜</a><p>SSAFY 최종 프로젝트(2인, 진행 중)와 AI 코어 프로젝트(1인)</p></div></li>
+      <li><span class="when">2026.11 ~</span><div><span class="kind k-proj">프로젝트</span><a href="projects/risk-radar.html">Risk Radar</a>, <a href="projects/moaplan.html">모아플랜</a><p>SSAFY 최종 프로젝트(2인)와 AI 코어 프로젝트(1인)</p></div></li>
       <li><span class="when">2026.10</span><div><span class="kind k-contest">공모전</span>우리은행 앱 기능 공모전, <a href="projects/keep-driving.html">현대자동차그룹 차량용 앱 공모전</a><p>시니어 뱅킹 주문서 기획, 운전자 컨디션 판단 파트 개발</p></div></li>
       <li><span class="when">2026.08</span><div><span class="kind k-edu">교육</span>동의대학교 컴퓨터공학과 졸업<p>학점 3.35</p></div></li>
       <li><span class="when">2026.07 ~</span><div><span class="kind k-edu">교육</span>삼성 청년 SW·AI 아카데미 (SSAFY) 16기<p>Java 백엔드 과정, Spring Boot·REST API·알고리즘</p></div></li>
